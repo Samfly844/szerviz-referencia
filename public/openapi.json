@@ -1,0 +1,172 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Szerviz VideoCheck REST API",
+    "version": "1.0.0",
+    "description": "A Szerviz VideoCheck platform belső és mobil API dokumentációja. Hitelesítés: mobil végpontokon X-API-Key header (apiToken), dashboard végpontokon session cookie (szerviz_session).",
+    "contact": { "name": "Szerviz VideoCheck", "url": "https://szerviz-videocheck.fly.dev" }
+  },
+  "servers": [
+    { "url": "https://szerviz-videocheck.fly.dev", "description": "Production" },
+    { "url": "http://localhost:3000", "description": "Local dev" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Mobil API token (mobilapp login után kapott)"
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "szerviz_session",
+        "description": "Dashboard session JWT cookie"
+      }
+    },
+    "schemas": {
+      "Felvetel": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "rendszam": { "type": "string", "example": "ABC-123" },
+          "ugyfelNev": { "type": "string", "nullable": true },
+          "ugyfelEmail": { "type": "string", "format": "email", "nullable": true },
+          "ugyfelTelefon": { "type": "string", "nullable": true },
+          "statusz": { "type": "string", "enum": ["uj", "beerkezett", "diagnosztika", "alkatreszre_var", "javitas", "teszt", "atveheto", "elemzett", "kikulve", "elfogadva", "elutasitva"] },
+          "tipus": { "type": "string", "enum": ["videocheck", "munkafelvetel"] },
+          "fajlok": { "type": "string", "description": "JSON array of {url, public_id, tipus, size}" },
+          "megjegyzes": { "type": "string", "nullable": true },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Auto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "rendszam": { "type": "string" },
+          "marka": { "type": "string" },
+          "tipus": { "type": "string" },
+          "evjarat": { "type": "integer", "nullable": true },
+          "alvazsszam": { "type": "string", "nullable": true },
+          "motorkod": { "type": "string", "nullable": true },
+          "kmOra": { "type": "integer", "nullable": true },
+          "ugyfelNev": { "type": "string", "nullable": true }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/mobile/auth/login": {
+      "post": {
+        "tags": ["Mobil: Auth"],
+        "summary": "Bejelentkezés (API token kiadása)",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["email", "password"], "properties": { "email": { "type": "string", "format": "email" }, "password": { "type": "string" } } } } }
+        },
+        "responses": {
+          "200": { "description": "API token", "content": { "application/json": { "schema": { "type": "object", "properties": { "token": { "type": "string" }, "userId": { "type": "string" }, "email": { "type": "string" }, "nev": { "type": "string" } } } } } },
+          "401": { "description": "Hibás hitelesítő adatok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/mobile/felvetelek": {
+      "get": {
+        "tags": ["Mobil: Felvételek"],
+        "summary": "Felvételek listája",
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": { "description": "Felvétel lista", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Felvetel" } } } } }
+        }
+      },
+      "post": {
+        "tags": ["Mobil: Felvételek"],
+        "summary": "Új felvétel rögzítése",
+        "security": [{ "apiKey": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["rendszam"], "properties": { "rendszam": { "type": "string" }, "megjegyzes": { "type": "string" }, "seruelesek": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Létrehozott felvétel" } }
+      }
+    },
+    "/api/mobile/felvetelek/{id}": {
+      "get": {
+        "tags": ["Mobil: Felvételek"],
+        "summary": "Egy felvétel részletei",
+        "security": [{ "apiKey": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Felvétel", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Felvetel" } } } } }
+      },
+      "put": {
+        "tags": ["Mobil: Felvételek"],
+        "summary": "Felvétel frissítése (megjegyzés, sérülések)",
+        "security": [{ "apiKey": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "megjegyzes": { "type": "string" }, "seruelesek": { "type": "array", "items": { "type": "object" } } } } } } },
+        "responses": { "200": { "description": "Frissítve" } }
+      }
+    },
+    "/api/mobile/autok": {
+      "get": {
+        "tags": ["Mobil: Autók"],
+        "summary": "Autólista",
+        "security": [{ "apiKey": [] }],
+        "responses": { "200": { "description": "Autók", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Auto" } } } } } }
+      }
+    },
+    "/api/autok/lookup": {
+      "get": {
+        "tags": ["Dashboard: Autók"],
+        "summary": "Rendszám-alapú autóadat-lekérés",
+        "security": [{ "sessionCookie": [] }],
+        "parameters": [{ "name": "rendszam", "in": "query", "required": true, "schema": { "type": "string" }, "example": "ABC-123" }],
+        "responses": {
+          "200": { "description": "Autóadatok (ha találatban)", "content": { "application/json": { "schema": { "type": "object", "properties": { "rendszam": { "type": "string" }, "marka": { "type": "string", "nullable": true }, "tipus": { "type": "string", "nullable": true }, "evjarat": { "type": "integer", "nullable": true }, "forras": { "type": "string", "enum": ["sajat_db", "kulso", "nincs"] } } } } } }
+        }
+      }
+    },
+    "/api/felvetelek/{id}/status": {
+      "patch": {
+        "tags": ["Dashboard: Felvételek"],
+        "summary": "Munkalap státusz frissítése",
+        "security": [{ "sessionCookie": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["statusz"], "properties": { "statusz": { "type": "string", "enum": ["uj", "beerkezett", "diagnosztika", "alkatreszre_var", "javitas", "teszt", "atveheto", "elemzett", "kikulve", "elfogadva", "elutasitva"] } } } } } },
+        "responses": { "200": { "description": "Frissített felvétel" }, "400": { "description": "Érvénytelen státusz" } }
+      }
+    },
+    "/api/ajanlatok/{id}/sms": {
+      "post": {
+        "tags": ["Dashboard: Ajánlatok"],
+        "summary": "SMS küldése az ügyfélnek az ajánlat jóváhagyó linkjével",
+        "security": [{ "sessionCookie": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["phone"], "properties": { "phone": { "type": "string", "example": "+36301234567" } } } } } },
+        "responses": {
+          "200": { "description": "SMS elküldve vagy kihagyva (SMS_ENABLED=false)", "content": { "application/json": { "schema": { "type": "object", "properties": { "ok": { "type": "boolean" }, "skipped": { "type": "boolean" }, "provider": { "type": "string" } } } } } }
+        }
+      }
+    },
+    "/api/checklist-templates": {
+      "get": {
+        "tags": ["Dashboard: Checklist"],
+        "summary": "Checklist sablonok listája",
+        "security": [{ "sessionCookie": [] }],
+        "responses": { "200": { "description": "Sablonok" } }
+      },
+      "post": {
+        "tags": ["Dashboard: Checklist"],
+        "summary": "Új sablon létrehozása (Pro+)",
+        "security": [{ "sessionCookie": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["nev"], "properties": { "nev": { "type": "string" }, "leiras": { "type": "string" }, "tetelek": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "szoveg": { "type": "string" }, "kotelezo": { "type": "boolean" } } } } } } } } },
+        "responses": { "200": { "description": "Létrehozott sablon" }, "403": { "description": "Pro csomag szükséges" } }
+      }
+    }
+  }
+}

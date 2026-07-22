@@ -1,0 +1,1141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                        String               @id @default(uuid())
+  email                     String               @unique
+  passwordHash              String
+  name                      String?
+  company                   String?
+  phone                     String?
+  // OWNER | MECHANIC | RECEPTIONIST | SUPERADMIN
+  role                      String               @default("OWNER")
+  // MECHANIC/RECEPTIONIST esetén a tulajdonos User id-ja
+  workshopId                String?
+  // Számlázz.hu agent kulcs (csak OWNER-nél)
+  szamlazzApiKey            String?
+  createdAt                 DateTime             @default(now())
+  updatedAt                 DateTime             @updatedAt
+  deviceFingerprint         String?
+  registrationIp            String?
+  passwordChangedAt         DateTime?
+  emailVerifiedAt           DateTime?
+  emailVerifyToken          String?
+  emailVerifyTokenExpiry    DateTime?
+  passwordResetToken        String?
+  passwordResetTokenExpiry  DateTime?
+  // MFA (TOTP, RFC 6238) — a secret AES-256-GCM-mel titkosítva tárolva.
+  // totpEnabledAt = null + totpSecret kitöltött → "pending" (setup elkezdve, még nem megerősítve).
+  totpSecret                String?
+  totpEnabledAt             DateTime?
+  // SMS-alapú MFA (a TOTP mellé) — lásd docs/MFA_SMS_BACKUP_DESIGN.md
+  // mfaPhone = az MFA-hoz IGAZOLT szám (külön a profil `phone`-tól).
+  mfaSmsEnabledAt           DateTime?
+  mfaPhone                  String?
+  mfaPhoneVerifiedAt        DateTime?
+  // Egyszeri (OTP) kód állapot — KÖZÖS: telefon-igazoláshoz ÉS login-challenge-hez.
+  // A hash HMAC-SHA256(pepper) (H2 hardening), SOHA nem plaintext.
+  mfaOtpHash                String?
+  mfaOtpExpiry              DateTime?
+  mfaOtpAttempts            Int                  @default(0)
+  mfaOtpLastSentAt          DateTime?
+  // Tartalék (recovery) kódok — egyszer használatos, HMAC-elve; konzumálás atomi
+  // array_remove-val (H1 — TOCTOU/double-spend ellen).
+  mfaBackupCodes            String[]
+  mfaBackupCodesGeneratedAt DateTime?
+  // Regisztrációkor jelölt szándék ("szeretnék MFA-t") — az első sikeres bejelentkezéskor
+  // egyszer felhasználva (setup-ra irányítás), utána false-ra állítva.
+  mfaSetupRequested         Boolean              @default(false)
+  // Admin által tiltott fiók — null = aktív, timestamp = deaktiválva
+  deactivatedAt             DateTime?
+  deactivatedBy             String?
+  deactivatedReason         String?
+  // Partner admin jogosultság — SUPERADMIN adhatja nagyobb cégeknek
+  partnerAdminGrantedAt     DateTime?
+  partnerAdminGrantedBy     String?
+  partnerAdminNote          String?
+  // Szervezet (több telephely): ha kitöltött, ez az OWNER fiók egy telephely,
+  // amely a partner admin (parentOrgId = partner admin User.id) alá tartozik.
+  parentOrgId               String?
+  // Szerviz beállítások (munkalap sablon, alapértelmezett checklist, stb.)
+  workshopConfig            String?
+  // Ügyfél felé menő SMS-emlékeztetők szerviz-szintű opt-in kapcsolója (csak OWNER).
+  // Default false: opt-in, hogy ne menjen meglepetés-SMS (költség + GDPR). Lásd docs/SMS_NOTIFICATIONS_PER_SZERVIZ_DESIGN.md
+  smsNotificationsEnabled   Boolean              @default(false)
+  // Felvétel (videó/fotó) retenciós idő workshop-szintű felülbírálása, napokban (csak OWNER állíthatja).
+  // null = nincs egyedi limit, marad az 5 éves (1825 nap) alapértelmezett — lásd lib/retention.ts.
+  felvetelRetentionDays     Int?
+  subscription              Subscription?
+  felvetelek                Felvetel[]
+  autok                     Auto[]
+  simplePayOrders           SimplePayOrder[]
+  apiTokens                 ApiToken[]
+  workingHours              WorkingHours[]
+  appointments              Appointment[]
+  lifts                     Lift[]
+  serviceTypes              ServiceType[]
+  alkatreszek               Alkatresz[]
+  szamlak                   Szamla[]
+  sentInvites               EmployeeInvite[]     @relation("InviteSender")
+  feedbacks                 Feedback[]
+  checklistTemplates        ChecklistTemplate[]
+  refreshTokens             RefreshToken[]
+  // Nyilvános online foglaló oldal tokenje (lazy generált)
+  bookingToken              String?              @unique
+  calendarFeedToken         String?              @unique
+  // Fizetési rendszer relációk
+  stripeInvoices            StripeInvoice[]
+  stripePayments            StripePayment[]
+  stripeLedger              StripeLedger[]
+  bankReferences            BankReference[]
+  bankTransfers             BankTransfer[]
+  bankReconciliations       BankReconciliation[]
+  graceperiods              GracePeriod[]
+  paymentPlans              PaymentPlan[]
+  paymentReminders          PaymentReminder[]
+  collections               Collections[]
+  writeOffs                 WriteOff[]
+  disputes                  Dispute[]
+  paymentAuditLogs          PaymentAuditLog[]
+  deferredPayments          DeferredPayment[]
+  // Voice AI (Enterprise inbound) — hívásnapló + Vapi-szám↔workshop config
+  voiceCalls                VoiceCall[]
+  voiceConfig               VoiceConfig?
+
+  @@index([parentOrgId])
+}
+
+// ── VideoCheck Voice AI (Enterprise inbound) ────────────────────────────────────
+// Bejövő voice-hívások naplója. Owner-scope: userId = a workshop tulajdonosa
+// (getWorkshopUserId minta), a többi operatív adat mintájára.
+model VoiceCall {
+  id             String    @id @default(uuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vapiCallId     String    @unique // IDEMPOTENCIA-kulcs a webhookhoz
+  direction      String    @default("inbound")
+  status         String    @default("queued")
+  phoneNumber    String? // a hívó fél száma
+  startedAt      DateTime?
+  endedAt        DateTime?
+  endedReason    String?
+  transcript     String?
+  summary        String?
+  recordingUrl   String?
+  structuredData Json      @default("{}")
+  appointmentId  String? // ha foglalás született → a meglévő Appointment.id
+  cost           Decimal?  @db.Decimal(10, 4)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+// Vapi telefonszám ↔ workshop hozzárendelés + feature-kapcsoló. A bejövő webhook
+// ebből oldja fel az ownerId-t (a hívás nem session-alapú!).
+model VoiceConfig {
+  id                String   @id @default(uuid())
+  userId            String   @unique // owner (workshop)
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vapiPhoneNumberId String   @unique // erre a Vapi-számra érkeznek a workshop hívásai
+  vapiAssistantId   String?
+  enabled           Boolean  @default(false)
+  // Workshop-specifikus RAG-tartalom (nyitvatartás, cím, szolgáltatások) a lookupKnowledge-hez.
+  knowledgeBase     Json     @default("{}")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Web munkamenet refresh-tokenek (1. réteg): rövid access + rotáló, egyszer-használatos refresh.
+// A nyers tokent SOHA nem tároljuk (csak SHA-256 hash). A `familyId` a rotációs lánc —
+// egy már rotált token újrajátszása (a grace ablakon túl) az egész family-t visszavonja
+// (token-lopás detektálás).
+model RefreshToken {
+  id        String    @id @default(uuid())
+  jti       String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  familyId  String
+  deviceId  String?
+  platform  String    @default("web")
+  expiresAt DateTime
+  rotatedAt DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+model EmployeeInvite {
+  id        String    @id @default(uuid())
+  ownerId   String
+  owner     User      @relation("InviteSender", fields: [ownerId], references: [id], onDelete: Cascade)
+  email     String
+  role      String    @default("MECHANIC")
+  token     String    @unique @default(uuid())
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([ownerId, email])
+}
+
+// Szervezeti telephely-linkelés meghívó. Elfogadás-alapú (tenant izoláció):
+// a partner admin meghív egy meglévő OWNER fiókot telephelyként, de a link
+// csak akkor jön létre, ha a CÉLFIÓK tulajdonosa elfogadja. Így a partner admin
+// nem fér hozzá idegen fiók adataihoz a tulajdonos beleegyezése nélkül.
+model OrgLinkInvite {
+  id          String    @id @default(uuid())
+  // A szervezet-fej (partner admin) User.id-ja
+  orgHeadId   String
+  // A meghívott telephely-fiók email címe (kis-/nagybetű normalizálva)
+  email       String
+  // pending | accepted | declined
+  status      String    @default("pending")
+  token       String    @unique @default(uuid())
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  @@unique([orgHeadId, email])
+  @@index([email, status])
+}
+
+model ApiToken {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // SHA-256(nyers token) — a nyers tokent SOHA nem tároljuk (DB-leak védelem).
+  tokenHash  String    @unique
+  label      String?
+  // Per-eszköz azonosító (x-device-id header) — egy eszköz külön visszavonható.
+  deviceId   String?
+  platform   String    @default("mobilapp")
+  // Rolling lejárat (90 nap) — minden login friss tokent ad.
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// Stripe webhook idempotencia (audit H3): a feldolgozott event-ID-k tárolása,
+// hogy a Stripe általi újraküldés ne duplikálja a feldolgozást.
+model StripeEvent {
+  id        String   @id // a Stripe event.id
+  type      String?
+  createdAt DateTime @default(now())
+}
+
+model Subscription {
+  id                    String            @id @default(uuid())
+  userId                String            @unique
+  user                  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId      String?
+  stripeSubscriptionId  String?
+  stripePriceId         String?
+  // TRIAL | VIDEOCHECK | PROFESSIONAL | PREMIUM (lásd lib/pricing.ts)
+  plan                  String            @default("TRIAL")
+  // TRIAL | ACTIVE | PAST_DUE | CANCELED | EXPIRED
+  status                String            @default("TRIAL")
+  trialEndsAt           DateTime
+  currentPeriodEnd      DateTime?
+  cancelAtPeriodEnd     Boolean           @default(false)
+  // Számlázási ciklus: monthly | semiannual | annual
+  billingInterval       String            @default("monthly")
+  stripeScheduleId      String?
+  pendingPlan           String?
+  pendingPlanAt         DateTime?
+  simplePayCardId       String?
+  dataDeletesAt         DateTime?
+  dataPurgedAt          DateTime?
+  // Setup fee tracking
+  setupFeePaid          Boolean           @default(false)
+  setupFeeAmount        Int? // in HUF (49000, 225000, etc.)
+  setupFeeChargedAt     DateTime?
+  // Onboarding progress
+  onboardingStatus      String            @default("pending") // pending | in_progress | completed
+  onboardingStartedAt   DateTime?
+  onboardingCompletedAt DateTime?
+  // Add-ons: [{type, price, startedAt, canceledAt}]
+  addons                Json?             @db.JsonB
+  // Limit-figyelmeztető email dedup: utolsó kiküldés időpontja (havi egyszer)
+  lastLimitWarningAt    DateTime?
+  // Upsell email-sorozat dedup: utoljára kiküldött mérföldkő (0 | 7 | 14 | 21)
+  upsellStage           Int               @default(0)
+  // Számla-sorszám (NAV-kompatibilis szekvencia): a webhook tölti ki az első sikeres fizetéskor.
+  // Formátum: SHOP-YYYY-NNNN  (pl. SHOP-2026-0001). Egyedi per műhely per év.
+  invoicePrefix         String? // pl. "SHOP" — a felhasználó által beállítható
+  invoiceYear           Int? // az aktuális számlázási év
+  invoiceSeq            Int? // éven belüli szekvenciaszám (1-től)
+  // Grace period konfigurációs kiterjesztés
+  gracePeriodDays       Int               @default(0) // napok száma az esedékesség után, mielőtt szüspenzió
+  gracePeriodStartedAt  DateTime?
+  gracePeriodEndsAt     DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  // Relációk az új fizetési modellekhez
+  graceperiod           GracePeriod?
+  stripeInvoices        StripeInvoice[]
+  bankReferences        BankReference[]
+  bankTransfers         BankTransfer[]
+  paymentPlans          PaymentPlan[]
+  deferredPayments      DeferredPayment[]
+}
+
+model SimplePayOrder {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderRef      String   @unique
+  transactionId Int?
+  plan          String
+  amount        Int
+  // Számlázási ciklus erre az orderre: monthly | semiannual | annual
+  interval      String   @default("monthly")
+  status        String   @default("PENDING")
+  cardId        String?
+  // Rendelés típusa: plan (csomag-előfizetés) | addon (meglévő előfizetéshez vásárolt add-on).
+  // Az IPN handler ez alapján dönti el, hogy a Subscription.plan-t vagy az addons JSON-t frissítse.
+  // Lásd prisma/migrations/20260702130000_add_simplepay_order_kind.
+  kind          String   @default("plan")
+  addonType     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Felvetel {
+  id                 String                  @id @default(uuid())
+  userId             String
+  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // munkafelvetel | videocheck — a mobil app két workflow-jának megkülönböztetése
+  tipus              String                  @default("videocheck")
+  rendszam           String
+  alvazsszam         String?
+  ugyfelNev          String?
+  ugyfelEmail        String?
+  ugyfelTelefon      String?
+  keszito            String?
+  kesziteTelefon     String?
+  // JSON: [{url, public_id, tipus: 'video'|'kep', size?: bájt}]
+  fajlok             String?
+  // A felvétel fájljainak összmérete MB-ban (tárhely-limit számításhoz, denormalizált)
+  meretMb            Int                     @default(0)
+  // JSON: [{x, y, szoveg}]
+  seruelesek         String?
+  megjegyzes         String?
+  // Belső megjegyzés — csak a csapatnak látható, ügyfeleknek NEM (nem kerül az ajánlatba/emailbe)
+  belsoMegjegyzes    String?
+  isMajorWork        Boolean                 @default(false)
+  // kulso | belso | motor | alvaz | egyeb — Pro feature (VID-P2)
+  kategoria          String?
+  // Kitöltött checklist (VID-P7). JSON: {templateId, templateNev, tetelek: [{id, szoveg, allapot: 'ok'|'hiba'|'na', megjegyzes?}]}
+  checklist          String?
+  // uj | beerkezett | diagnosztika | alkatreszre_var | javitas | teszt | atveheto |
+  // elemzett | kikulve | elfogadva | elutasitva | szamlazott (lásd lib/schemas.ts FelvetelUpdateSchema)
+  statusz            String                  @default("uj")
+  ugyfelValasz       String?
+  // JSON: {csillag: 1-5, szoveg}
+  ertekeles          String?
+  // JSON: {osszeg, leiras, ervenyesig}
+  ajanlat            String?
+  megtekintetteDatum DateTime?
+  // Ajánlat-követés (follow-up): kiküldés időpontja + hány emlékeztető ment ki + utolsó követés.
+  kuldesDatum        DateTime?
+  kovetesSzamlalo    Int                     @default(0)
+  utolsoKovetesDatum DateTime?
+  autoId             String?
+  auto               Auto?                   @relation(fields: [autoId], references: [id], onDelete: SetNull)
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+  createdById        String?
+  createdByName      String?
+  alkatreszek        AlkatreszFelhasznalat[]
+  szamlak            Szamla[]
+  ajanlatok          Ajanlat[]
+
+  @@index([userId, createdAt])
+  @@index([autoId])
+}
+
+model Auto {
+  id             String        @id @default(uuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rendszam       String
+  marka          String
+  tipus          String
+  evjarat        Int?
+  muszakiLejarat DateTime?
+  alvazsszam     String?
+  motorkod       String?
+  kmOra          Int?
+  ugyfelNev      String?
+  ugyfelEmail    String?
+  ugyfelTelefon  String?
+  megjegyzes     String?
+  // QR kód publikus token (forgatható, nem az id)
+  qrToken        String        @unique @default(uuid())
+  // Ügyfélportál token (tulajdonos osztja meg az ügyféllel)
+  portalToken    String        @unique @default(uuid())
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  felvetelek     Felvetel[]
+  appointments   Appointment[]
+
+  @@index([userId, createdAt])
+}
+
+model Faq {
+  id        String   @id @default(uuid())
+  kerdes    String
+  valasz    String
+  sorrend   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model WorkingHours {
+  id       String  @id @default(uuid())
+  userId   String
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nap      Int
+  kezdes   String  @default("08:00")
+  vege     String  @default("17:00")
+  aktiv    Boolean @default(true)
+  slotPerc Int     @default(60)
+
+  @@unique([userId, nap])
+}
+
+model Appointment {
+  id              String       @id @default(uuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  liftId          String?
+  lift            Lift?        @relation(fields: [liftId], references: [id], onDelete: SetNull)
+  serviceTypeId   String?
+  serviceType     ServiceType? @relation(fields: [serviceTypeId], references: [id], onDelete: SetNull)
+  autoId          String?
+  auto            Auto?        @relation(fields: [autoId], references: [id], onDelete: SetNull)
+  // Ha az autó megérkezett és felvétel készült, ide kerül a Felvetel id-ja
+  felvetelId      String?
+  ugyfelNev       String
+  ugyfelEmail     String?
+  ugyfelTelefon   String?
+  rendszam        String?
+  datum           DateTime
+  idotartamPerc   Int          @default(60)
+  statusz         String       @default("foglalt")
+  megjegyzes      String?
+  emailKikulve    Boolean      @default(false)
+  // 24h-s emlékeztető kiküldve-e (dedup)
+  reminderKikulve Boolean      @default(false)
+  // Publikus foglaló oldalról érkezett-e
+  forrasPublic    Boolean      @default(false)
+  // Ügyfél self-service megerősít / lemond link tokenje
+  kezelToken      String?      @unique
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  createdById     String?
+  createdByName   String?
+
+  @@index([userId, datum])
+  @@index([datum])
+  @@index([autoId])
+  @@index([liftId])
+  @@index([serviceTypeId])
+}
+
+model ServiceType {
+  id            String        @id @default(uuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nev           String
+  idotartamPerc Int           @default(60)
+  szin          String?
+  aktiv         Boolean       @default(true)
+  sorrend       Int           @default(0)
+  createdAt     DateTime      @default(now())
+  appointments  Appointment[]
+
+  @@index([userId, sorrend])
+}
+
+model Lift {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nev          String
+  aktiv        Boolean       @default(true)
+  sorrend      Int           @default(0)
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+
+  @@index([userId, sorrend])
+}
+
+model Alkatresz {
+  id             String                  @id @default(uuid())
+  userId         String
+  user           User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nev            String
+  cikkszam       String?
+  keszlet        Int                     @default(0)
+  egysegarar     Decimal                 @default(0) @db.Decimal(12, 2)
+  egyseg         String                  @default("db")
+  minimumKeszlet Int                     @default(0)
+  megjegyzes     String?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  felhasznalatok AlkatreszFelhasznalat[]
+
+  @@index([userId, nev])
+}
+
+model AlkatreszFelhasznalat {
+  id          String    @id @default(uuid())
+  alkatreszId String
+  alkatresz   Alkatresz @relation(fields: [alkatreszId], references: [id], onDelete: Cascade)
+  felvetelId  String
+  felvetel    Felvetel  @relation(fields: [felvetelId], references: [id], onDelete: Cascade)
+  mennyiseg   Int       @default(1)
+  egysegarar  Decimal   @db.Decimal(12, 2)
+  createdAt   DateTime  @default(now())
+
+  @@unique([alkatreszId, felvetelId])
+  @@index([felvetelId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  workshopId String?
+  actorEmail String?
+  action     String
+  entity     String
+  entityId   String?
+  details    String?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([workshopId, createdAt])
+  @@index([entity, entityId])
+  @@index([action, createdAt])
+}
+
+// Globális rendszer-beállítások az admin panel által
+// kulcs-érték párok, kis számú rekord, mindig cache-elve
+model SystemFlag {
+  key       String   @id
+  value     String
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+// SMS-alapú 2FA OTP-k SUPERADMIN belépéshez.
+// Rövid életű (5 perc), egyszer használatos, hash-elve tárolva (nem nyersben).
+model AdminOtp {
+  id           String    @id @default(uuid())
+  userId       String
+  codeHash     String
+  expiresAt    DateTime
+  attemptCount Int       @default(0)
+  consumedAt   DateTime?
+  ip           String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+}
+
+model Szamla {
+  id               String    @id @default(uuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  felvetelId       String?
+  felvetel         Felvetel? @relation(fields: [felvetelId], references: [id], onDelete: SetNull)
+  szamlaszam       String?
+  externalId       String?
+  ugyfelNev        String
+  ugyfelEmail      String?
+  ugyfelCim        String?
+  ugyfelAdoszam    String?
+  tetelek          String
+  nettoOsszeg      Decimal   @db.Decimal(12, 2)
+  bruttoOsszeg     Decimal   @db.Decimal(12, 2)
+  afaKulcs         Int       @default(27)
+  statusz          String    @default("DRAFT")
+  megjegyzes       String?
+  fizetesiHatarido DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  createdById      String?
+  createdByName    String?
+
+  @@index([userId, createdAt])
+  @@index([felvetelId])
+}
+
+model Ajanlat {
+  id            String    @id @default(uuid())
+  userId        String
+  felvetelId    String?
+  felvetel      Felvetel? @relation(fields: [felvetelId], references: [id], onDelete: SetNull)
+  autoId        String?
+  ugyfelNev     String
+  ugyfelEmail   String?
+  ugyfelTelefon String?
+  rendszam      String?
+  tetelek       String
+  nettoOsszeg   Decimal   @db.Decimal(12, 2)
+  bruttoOsszeg  Decimal   @db.Decimal(12, 2)
+  afaKulcs      Int       @default(27)
+  statusz       String    @default("DRAFT")
+  ervenyesIg    DateTime?
+  megjegyzes    String?
+  publicToken   String    @unique @default(uuid())
+  elfogadasIdo  DateTime?
+  elfogadasIp   String?
+  alairva       Boolean   @default(false)
+  alairo        String?
+  // Ügyfél tételenkénti választása (részleges elfogadás): a kiválasztott tétel-indexek
+  // JSON tömbje (pl. "[0,2]"), és az ezekre újraszámolt nettó/bruttó. statusz=RESZBEN_ELFOGADVA, ha részhalmaz.
+  valasztottTetelek String?
+  elfogadottNetto   Decimal? @db.Decimal(12, 2)
+  elfogadottBrutto  Decimal? @db.Decimal(12, 2)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  createdById   String?
+  createdByName String?
+
+  @@index([userId, createdAt])
+  @@index([statusz])
+  @@index([felvetelId])
+}
+
+// VideoCheck checklist sablonok (VID-P7) — újrahasználható ellenőrző listák.
+// A tetelek JSON tömbként tárolva: [{id: string, szoveg: string, kotelezo: boolean}]
+model ChecklistTemplate {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nev       String
+  leiras    String?
+  tetelek   String   @default("[]")
+  aktiv     Boolean  @default(true)
+  sorrend   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, sorrend])
+}
+
+model MunkalapTemplate {
+  id              String   @id @default(cuid())
+  userId          String
+  nev             String
+  tipus           String   @default("munkalap")
+  forras          String   @default("preset")
+  layout          String   @default("{}")
+  aktiv           Boolean  @default(true)
+  alapertelmezett Boolean  @default(false)
+  sorrend         Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, sorrend])
+}
+
+model Feedback {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // trial_no_upgrade | downgrade | cancel | general
+  type      String
+  // too_expensive | missing_feature | just_testing | competitor | not_ready | other
+  reason    String?
+  freeText  String?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+}
+
+// ── Fizetési anomália detektálás ─────────────────────────────────────────────
+
+/// Detektált fizetési anomáliák és csalás-gyanús esetek.
+/// Minden riasztás kockázati pontszámot (0-100) és súlyossági szintet kap.
+/// Az admin a /admin/fraud oldalon tekintheti át és kezelheti ezeket.
+model FraudAlert {
+  id         String    @id @default(uuid())
+  userId     String
+  // AMOUNT_ANOMALY | FREQUENCY_ANOMALY | RECONCILIATION_MISMATCH | GRACE_ABUSE | DEFERRED_ABUSE
+  alertType  String
+  // CRITICAL | HIGH | MEDIUM | LOW
+  severity   String    @default("MEDIUM")
+  // Összesített kockázati pontszám: 0-100
+  riskScore  Int
+  // open | reviewed | dismissed | false_positive
+  status     String    @default("open")
+  // Kiváltó entitás: simplepay_order | subscription | bank_transfer | stripe_invoice
+  entityType String
+  entityId   String?
+  title      String
+  // Detektor részletek (z-score, összegek, baseline adatok)
+  details    Json?     @db.JsonB
+  reviewedBy String?
+  reviewedAt DateTime?
+  reviewNote String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId, status])
+  @@index([status, riskScore])
+  @@index([alertType, createdAt])
+  @@index([createdAt])
+}
+
+/// Felhasználónkénti gördülő fizetési statisztika az anomália-detektorokhoz.
+/// Welford-algoritmussal frissített online átlag és szórás.
+model TransactionBaseline {
+  id                String    @id @default(uuid())
+  userId            String    @unique
+  // Minták száma (frissített fizetések)
+  sampleCount       Int       @default(0)
+  // Átlagos fizetési összeg (HUF)
+  avgAmount         Decimal   @default(0) @db.Decimal(12, 2)
+  // Összeg szórása (Welford online algoritmus)
+  stdAmount         Decimal   @default(0) @db.Decimal(12, 2)
+  // Átlagos napok fizetések között
+  avgDaysBetween    Float     @default(0)
+  lastPaymentAt     DateTime?
+  // Átlagos havi tranzakció-szám (utolsó 90 nap alapján)
+  monthlyTxAvg      Float     @default(0)
+  // Türelmi idő visszaélések kumulatív számlálója
+  gracePeriodAbuses Int       @default(0)
+  // PAST_DUE epizódok száma (ismétlődő fizetési elmaradás)
+  pastDueEpisodes   Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// ============================================================================
+// STRIPE INTEGRÁCIÓS MODELLEK
+// ============================================================================
+
+model StripeInvoice {
+  id                   String               @id @default(uuid())
+  stripeInvoiceId      String               @unique
+  userId               String
+  user                 User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId       String
+  subscription         Subscription         @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amount               Decimal              @db.Decimal(12, 2)
+  amountPaid           Decimal              @default(0) @db.Decimal(12, 2)
+  amountDue            Decimal              @db.Decimal(12, 2)
+  currency             String               @default("HUF")
+  // DRAFT | OPEN | PAID | UNCOLLECTIBLE | VOID | DELETED
+  status               String               @default("DRAFT")
+  // monthly | quarterly | semiannual | annual
+  billingInterval      String               @default("monthly")
+  periodStart          DateTime
+  periodEnd            DateTime
+  dueDate              DateTime?
+  paidAt               DateTime?
+  webhookReceived      Boolean              @default(false)
+  attemptCount         Int                  @default(0)
+  lastAttemptAt        DateTime?
+  nextPaymentAttemptAt DateTime?
+  metadata             Json?                @db.JsonB
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  // Relációk
+  stripePayments       StripePayment[]
+  stripeLedger         StripeLedger[]
+  bankReferences       BankReference[]
+  bankTransfers        BankTransfer[]
+  bankReconciliations  BankReconciliation[]
+  deferredPayments     DeferredPayment[]
+  paymentPlans         PaymentPlan[]
+  paymentReminders     PaymentReminder[]
+  collections          Collections[]
+  writeOffs            WriteOff[]
+  disputes             Dispute[]
+
+  @@index([userId, status])
+  @@index([userId, dueDate])
+  @@index([status, dueDate])
+  @@index([subscriptionId])
+}
+
+model StripePayment {
+  id                    String        @id @default(uuid())
+  stripePaymentIntentId String        @unique
+  stripeInvoiceId       String
+  stripeInvoice         StripeInvoice @relation(fields: [stripeInvoiceId], references: [id], onDelete: Cascade)
+  userId                String
+  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount                Decimal       @db.Decimal(12, 2)
+  currency              String        @default("HUF")
+  // REQUIRES_PAYMENT_METHOD | REQUIRES_CONFIRMATION | REQUIRES_ACTION | PROCESSING | SUCCEEDED | CANCELED
+  status                String        @default("REQUIRES_PAYMENT_METHOD")
+  paymentMethod         String?
+  chargeId              String?
+  receiptUrl            String?
+  failureCode           String?
+  failureMessage        String?
+  paidAt                DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([userId, status])
+  @@index([stripeInvoiceId])
+  @@index([paidAt])
+}
+
+model StripeLedger {
+  id                String        @id @default(uuid())
+  stripeInvoiceId   String
+  stripeInvoice     StripeInvoice @relation(fields: [stripeInvoiceId], references: [id], onDelete: Cascade)
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // INVOICE_CREATED | INVOICE_FINALIZED | PAYMENT_RECEIVED | PARTIAL_PAYMENT | REFUND | ADJUSTMENT | WRITE_OFF
+  type              String
+  amount            Decimal       @db.Decimal(12, 2)
+  balance           Decimal       @db.Decimal(12, 2) // kumulatív egyenleg
+  description       String?
+  externalReference String?
+  createdAt         DateTime      @default(now())
+
+  @@index([stripeInvoiceId])
+  @@index([userId, createdAt])
+}
+
+// ============================================================================
+// BANKI ÁTUTALÁS INTEGRÁCIÓS MODELLEK
+// ============================================================================
+
+model BankReference {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId       String?
+  stripeInvoice   StripeInvoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  referenceNumber String         @unique
+  // ACTIVE | USED | EXPIRED | REPLACED
+  status          String         @default("ACTIVE")
+  expiresAt       DateTime?
+  usedAt          DateTime?
+  notes           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  subscription    Subscription?  @relation(fields: [subscriptionId], references: [id])
+  subscriptionId  String?
+
+  @@index([userId, status])
+  @@index([referenceNumber])
+  @@index([invoiceId])
+}
+
+model BankTransfer {
+  id                    String               @id @default(uuid())
+  userId                String?
+  user                  User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  transactionId         String
+  amount                Decimal              @db.Decimal(12, 2)
+  currency              String               @default("HUF")
+  senderName            String?
+  senderAccountNumber   String?
+  senderBankCode        String?
+  receiverAccountNumber String?
+  bankProcessDate       DateTime
+  bookingDate           DateTime?
+  referenceNumber       String?
+  description           String?
+  // MATCHED | PARTIAL_MATCH | UNMATCHED | DUPLICATE | SUSPICIOUS
+  matchStatus           String               @default("UNMATCHED")
+  matchedInvoiceId      String?
+  matchedInvoice        StripeInvoice?       @relation(fields: [matchedInvoiceId], references: [id], onDelete: SetNull)
+  matchedAt             DateTime?
+  reconciliationId      String?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  // Relációk
+  bankReconciliations   BankReconciliation[]
+  disputes              Dispute[]
+  subscription          Subscription?        @relation(fields: [subscriptionId], references: [id])
+  subscriptionId        String?
+
+  @@unique([transactionId, receiverAccountNumber])
+  @@index([userId, matchStatus])
+  @@index([transactionId])
+  @@index([referenceNumber])
+  @@index([bankProcessDate])
+  @@index([matchedInvoiceId])
+}
+
+model BankReconciliation {
+  id              String         @id @default(uuid())
+  bankTransferId  String         @unique
+  bankTransfer    BankTransfer   @relation(fields: [bankTransferId], references: [id], onDelete: Cascade)
+  invoiceId       String?
+  stripeInvoice   StripeInvoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // PENDING | MATCHED | PARTIAL | UNMATCHED | DISPUTED
+  status          String         @default("PENDING")
+  expectedAmount  Decimal?       @db.Decimal(12, 2)
+  receivedAmount  Decimal        @db.Decimal(12, 2)
+  difference      Decimal?       @db.Decimal(12, 2)
+  notes           String?
+  reconcilerEmail String?
+  reconciliedAt   DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([userId, status])
+  @@index([invoiceId])
+  @@index([reconciliedAt])
+}
+
+// ============================================================================
+// DEFERRED PAYMENT + GRACE PERIOD MODELLEK
+// ============================================================================
+
+model GracePeriod {
+  id              String       @id @default(uuid())
+  subscriptionId  String       @unique
+  subscription    Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gracePeriodDays Int
+  startedAt       DateTime
+  endsAt          DateTime
+  remainingDays   Int
+  // ACTIVE | EXPIRED | WAIVED | FORFEITED
+  status          String       @default("ACTIVE")
+  waivedReason    String?
+  waivedAt        DateTime?
+  waivedBy        String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([userId, status])
+  @@index([endsAt])
+  @@index([subscriptionId])
+}
+
+model DeferredPayment {
+  id              String        @id @default(uuid())
+  invoiceId       String
+  stripeInvoice   StripeInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId  String
+  subscription    Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  originalDueDate DateTime
+  deferredDueDate DateTime
+  deferralReason  String? // GRACE_PERIOD | CUSTOMER_REQUEST | BUSINESS_DECISION | HARDSHIP_PROGRAM
+  // PENDING | APPROVED | DECLINED
+  approvalStatus  String        @default("PENDING")
+  approvedBy      String?
+  approvedAt      DateTime?
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([userId, approvalStatus])
+  @@index([deferredDueDate])
+  @@index([invoiceId])
+}
+
+// ============================================================================
+// COLLECTIONS + ACCOUNTS PAYABLE MODELLEK
+// ============================================================================
+
+model PaymentPlan {
+  id                   String               @id @default(uuid())
+  userId               String
+  user                 User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId            String?
+  stripeInvoice        StripeInvoice?       @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  totalAmount          Decimal              @db.Decimal(12, 2)
+  remainingAmount      Decimal              @db.Decimal(12, 2)
+  numberOfInstallments Int
+  installmentAmount    Decimal              @db.Decimal(12, 2)
+  // ACTIVE | COMPLETED | DEFAULTED | CANCELLED
+  status               String               @default("ACTIVE")
+  startDate            DateTime
+  firstDueDate         DateTime
+  lastDueDate          DateTime
+  frequency            String               @default("MONTHLY") // WEEKLY | BIWEEKLY | MONTHLY | QUARTERLY
+  approvedBy           String?
+  approvedAt           DateTime?
+  defaultedAt          DateTime?
+  completedAt          DateTime?
+  notes                String?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  // Relációk
+  installments         PaymentInstallment[]
+  collections          Collections[]
+  subscription         Subscription?        @relation(fields: [subscriptionId], references: [id])
+  subscriptionId       String?
+
+  @@index([userId, status])
+  @@index([lastDueDate])
+  @@index([invoiceId])
+}
+
+model PaymentInstallment {
+  id                String            @id @default(uuid())
+  paymentPlanId     String
+  paymentPlan       PaymentPlan       @relation(fields: [paymentPlanId], references: [id], onDelete: Cascade)
+  installmentNumber Int
+  amount            Decimal           @db.Decimal(12, 2)
+  dueDate           DateTime
+  // PENDING | PAID | OVERDUE | PARTIAL | WAIVED
+  status            String            @default("PENDING")
+  paidAt            DateTime?
+  paidAmount        Decimal?          @db.Decimal(12, 2)
+  paymentMethod     String?
+  notes             String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  // Relációk
+  paymentReminders  PaymentReminder[]
+
+  @@unique([paymentPlanId, installmentNumber])
+  @@index([paymentPlanId, status])
+  @@index([dueDate])
+}
+
+model PaymentReminder {
+  id                 String              @id @default(uuid())
+  userId             String
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId          String?
+  stripeInvoice      StripeInvoice?      @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  installmentId      String?
+  installment        PaymentInstallment? @relation(fields: [installmentId], references: [id], onDelete: SetNull)
+  // INITIAL | FIRST_FOLLOW_UP | SECOND_FOLLOW_UP | FINAL_NOTICE | COLLECTIONS_ESCALATION
+  reminderType       String
+  dueDate            DateTime
+  sentAt             DateTime?
+  sentMethod         String? // EMAIL | SMS | POSTAL | PHONE | IN_APP
+  sentBy             String?
+  // PENDING | SENT | BOUNCED | READ | REPLIED | FAILED
+  status             String              @default("PENDING")
+  nextReminderDate   DateTime?
+  responseReceivedAt DateTime?
+  responseNote       String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([userId, status])
+  @@index([dueDate, status])
+  @@index([invoiceId])
+}
+
+model Collections {
+  id                 String         @id @default(uuid())
+  userId             String
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId          String?
+  stripeInvoice      StripeInvoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  paymentPlanId      String?
+  paymentPlan        PaymentPlan?   @relation(fields: [paymentPlanId], references: [id], onDelete: SetNull)
+  outstandingAmount  Decimal        @db.Decimal(12, 2)
+  // INITIAL | ESCALATED | DISPUTE | WRITE_OFF
+  status             String         @default("INITIAL")
+  stage              Int            @default(1) // 1-5 eskalációs szint
+  nextEscalationDate DateTime?
+  escalatedAt        DateTime?
+  escalatedBy        String?
+  notes              String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([userId, status])
+  @@index([status, nextEscalationDate])
+  @@index([invoiceId])
+}
+
+model WriteOff {
+  id            String        @id @default(uuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId     String
+  stripeInvoice StripeInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  amount        Decimal       @db.Decimal(12, 2)
+  reason        String // UNCOLLECTIBLE | BANKRUPTCY | ABANDONED | DISPUTE_LOST | POLICY_DECISION
+  approvedBy    String
+  approvedAt    DateTime
+  effectiveDate DateTime
+  notes         String?
+  createdAt     DateTime      @default(now())
+
+  @@index([userId, effectiveDate])
+  @@index([invoiceId])
+}
+
+model Dispute {
+  id                  String         @id @default(uuid())
+  userId              String
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceId           String?
+  stripeInvoice       StripeInvoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  bankTransferId      String?
+  bankTransfer        BankTransfer?  @relation(fields: [bankTransferId], references: [id], onDelete: SetNull)
+  reason              String // DUPLICATE_CHARGE | UNAUTHORIZED | SERVICE_NOT_RENDERED | QUALITY_ISSUE | OTHER
+  // OPEN | INVESTIGATING | RESOLVED | ESCALATED | CHARGEBACK
+  status              String         @default("OPEN")
+  amount              Decimal        @db.Decimal(12, 2)
+  description         String?
+  supportingDocuments Json?          @db.JsonB // [{url, type, uploadedAt}]
+  openedAt            DateTime
+  resolvedAt          DateTime?
+  resolution          String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  @@index([userId, status])
+  @@index([invoiceId])
+}
+
+// ============================================================================
+// AUDIT TRAIL MODELLEK
+// ============================================================================
+
+model PaymentAuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  // INVOICE_CREATED | INVOICE_FINALIZED | PAYMENT_RECEIVED | PAYMENT_FAILED | GRACE_PERIOD_ACTIVATED | GRACE_PERIOD_EXPIRED | DEFERRAL_APPROVED | COLLECTIONS_ESCALATED | WRITE_OFF | DISPUTE_FILED
+  action     String
+  // StripeInvoice | StripePayment | BankTransfer | GracePeriod | DeferredPayment | PaymentPlan | Collections | WriteOff | Dispute
+  entityType String
+  entityId   String?
+  details    Json?    @db.JsonB
+  actorEmail String?
+  actorRole  String? // OWNER | SUPERADMIN | SYSTEM | STRIPE_WEBHOOK
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([entityType, entityId])
+}

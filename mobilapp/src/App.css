@@ -1,0 +1,1207 @@
+/* ============================================================
+   VideoCheck Mobile – Component Styles
+   ============================================================ */
+
+/* ── HUD / VIEWFINDER SAROK-MOTÍVUM ──
+   Vizuális rokonság a webes landing "rögzített bizonyíték" viewfinder-motívumával
+   (kamera-kereső sarok-jelölés) — kizárólag CSS multi-background trükk (::before,
+   8 réteg = 4 db L-sarok), NEM nyúl semmilyen kamera JS/DOM logikához vagy a
+   fullscreen felvevő nézethez. Explicit top/right/bottom/left (nem `inset`
+   shorthand) — Chrome 87 alatti Android WebView-kon az `inset` nem támogatott. */
+.hud-corners {
+  position: relative;
+  --hud-c-size: 16px;
+  --hud-c-thick: 2px;
+  --hud-c-inset: 10px;
+  --hud-c-opacity: 0.55;
+}
+.hud-corners::before {
+  content: '';
+  position: absolute;
+  top: var(--hud-c-inset);
+  right: var(--hud-c-inset);
+  bottom: var(--hud-c-inset);
+  left: var(--hud-c-inset);
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--hud-c-opacity);
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / var(--hud-c-thick) var(--hud-c-size) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / var(--hud-c-size) var(--hud-c-thick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / var(--hud-c-thick) var(--hud-c-size) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / var(--hud-c-size) var(--hud-c-thick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / var(--hud-c-thick) var(--hud-c-size) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / var(--hud-c-size) var(--hud-c-thick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / var(--hud-c-thick) var(--hud-c-size) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / var(--hud-c-size) var(--hud-c-thick) no-repeat;
+  transition: opacity 0.2s ease;
+}
+.hud-corners-sm { --hud-c-size: 10px; --hud-c-thick: 1.5px; --hud-c-inset: 6px; --hud-c-opacity: 0.5; }
+
+/* ── OLDAL-BELÉPÉS MIKROANIMÁCIÓ ── */
+@media (prefers-reduced-motion: no-preference) {
+  .fomenu, .mobil-tartalom, .auth-oldal { animation: fadeInUp 0.35s ease both; }
+}
+
+.mobil-app {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  position: relative;
+}
+
+/* ── TOPBAR ── */
+.mobil-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: env(safe-area-inset-top, 0px) 18px 0;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  padding-bottom: 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--border), 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.mobil-logo-ikon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
+  color: white;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(45,212,191,0.35);
+}
+
+.mobil-logo-cim {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.mobil-logo-ver {
+  font-size: 10px;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid var(--border2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.topbar-kijel {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.topbar-kijel:active {
+  transform: scale(0.96);
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.topbar-ikonok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  transition: all 0.15s;
+}
+
+.topbar-icon-btn:active {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-color: var(--border2);
+  transform: scale(0.94);
+}
+
+/* ── TARTALOM ── */
+.mobil-tartalom {
+  flex: 1;
+  padding: 20px 18px 120px;
+  overflow-y: auto;
+}
+
+/* ── AUTH OLDAL ── */
+.auth-oldal {
+  padding: 32px 22px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: calc(100dvh - 64px);
+  position: relative;
+}
+
+.auth-oldal::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  right: -20%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(45,212,191,0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo-cim {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.auth-cim {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-alcim {
+  color: var(--text2);
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SZEKCIÓ CÍM ── */
+.m-szekció {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-szekció:first-child { margin-top: 0; }
+
+/* ── FORM ── */
+.m-form-csoport {
+  margin-bottom: 12px;
+}
+
+.m-label {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.m-hint {
+  margin-left: 6px;
+  font-size: 10px;
+  /* var(--text2), nem --text3: ez tényleges olvasandó információ (pl. "kötelező" /
+     "opcionális" jelzés), a --text3 kontrasztja (~2.2-2.7:1) itt nem éri el a WCAG AA
+     4.5:1-et. A --text3 token maga marad a tisztán dekoratív elemeken (verzió-badge). */
+  color: var(--text2);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.vin-szamlalo {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+  font-family: var(--font-display);
+  text-align: right;
+}
+
+/* ── KAMERA ZÓNA ── */
+.m-video-zona {
+  background: var(--surface);
+  border: 2px dashed var(--border2);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.m-video-zona:active {
+  background: var(--surface2);
+  border-color: var(--accent);
+}
+
+.m-video-ikon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  border-radius: 14px;
+  color: var(--accent);
+}
+
+.m-video-cim {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.m-video-sub {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.kamera-blokk {
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.kamera-preview {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── FULLSCREEN KAMERA OVERLAY ── */
+/* Kameraaktív állapotban a kamera-blokk fullscreen mode-ba megy.
+   Orientation független (portrait + landscape), safe-area aware. */
+.kamera-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+  border-radius: 0 !important;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kamera-fullscreen .kamera-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.kamera-fullscreen .kamera-rec-badge {
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: 16px;
+  padding: 9px 16px;
+  font-size: 18px;
+}
+
+.kamera-fullscreen .kamera-gombok {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+}
+
+/* Kamera vezérlők: átlátszó, kör alakú, CSAK-IKON gombok.
+   A scope a .kamera-gombok-ra szűkül, hogy a confirm overlay szöveges
+   gombjait (.kamera-confirm-gombok) ne alakítsa át. */
+.kamera-fullscreen .kamera-gombok {
+  justify-content: center;
+  gap: 22px;
+  align-items: center;
+}
+
+.kamera-fullscreen .kamera-gombok .k-gomb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(18,22,33,0.36);
+  border: 1px solid rgba(255,255,255,0.30);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.kamera-fullscreen .kamera-gombok .k-gomb:active {
+  transform: scale(0.92);
+  background: rgba(255,255,255,0.22);
+}
+
+/* REC / Stop — nagyobb, hangsúlyos shutter gomb, de továbbra is átlátszó */
+.kamera-fullscreen .kamera-gombok .k-gomb-video,
+.kamera-fullscreen .kamera-gombok .k-gomb-stop {
+  width: 74px;
+  height: 74px;
+  background: rgba(18,22,33,0.30);
+}
+/* Videó-felvétel shutter: cyan gyűrű ragyogással (speedometer-stílus) */
+.kamera-fullscreen .kamera-gombok .k-gomb-video {
+  border: 3px solid rgba(45,212,191,0.9);
+  box-shadow: 0 0 22px rgba(45,212,191,0.5), inset 0 0 12px rgba(45,212,191,0.25);
+}
+/* Stop shutter: piros gyűrű (felvétel közben) */
+.kamera-fullscreen .kamera-gombok .k-gomb-stop {
+  border: 3px solid rgba(251,77,92,0.85);
+  box-shadow: 0 0 20px rgba(251,77,92,0.45);
+}
+
+.kamera-fullscreen .kamera-gombok .k-gomb-pause { color: #fcd34d; }
+
+/* Vaku gomb a jobb felső sarokban — átlátszó kör, aktívan sárga */
+.kamera-flash-sarok {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+  z-index: 25;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18,22,33,0.42);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+}
+
+.kamera-flash-sarok:active { transform: scale(0.9); }
+
+.kamera-flash-sarok-on {
+  background: rgba(250,204,21,0.92);
+  border-color: rgba(250,204,21,0.95);
+  color: #1f2937;
+}
+
+/* A képszám-badge a bal oldalra kerül (a REC badge alá), hogy ne ütközzön
+   a jobb felső sarokban lévő vaku gombbal */
+.kamera-fullscreen .kamera-kepszam-badge {
+  right: auto;
+  left: 16px;
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+}
+
+/* Fullscreen módban a countdown szám még nagyobb */
+.kamera-fullscreen .kamera-countdown-szam {
+  font-size: 200px;
+}
+
+/* Landscape módban a gombok kompakt sávban */
+@media (orientation: landscape) {
+  .kamera-fullscreen .kamera-gombok {
+    padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 12px);
+  }
+  .kamera-fullscreen .k-gomb {
+    padding: 8px 6px;
+  }
+}
+
+/* ── KÉPKÉSZÍTÉS FEHÉR VILLANÁS ── */
+.kamera-kep-flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  z-index: 30;
+  pointer-events: none;
+  animation: kepflash 180ms ease-out forwards;
+}
+@keyframes kepflash {
+  0%   { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* ── KÉSZ KÉPEK SZÁMA BADGE ── */
+.kamera-kepszam-badge {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(34, 197, 94, 0.92);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ── VIDEÓ FELVÉTEL CONFIRM OVERLAY ── */
+.kamera-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0,0,0,0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 24px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+
+.kamera-confirm-preview {
+  width: 100%;
+  max-width: 560px;
+  max-height: 60vh;
+  border-radius: 12px;
+  background: #000;
+  object-fit: contain;
+}
+
+.kamera-confirm-cim {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+}
+
+.kamera-confirm-gombok {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+.kamera-confirm-gombok .k-gomb {
+  flex: 1;
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Body scroll lock fullscreen kamera közben */
+body.kamera-aktiv {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── KAMERA VÁLTÁS OVERLAY ──
+   Eltakarja a video element-et amíg a stream újraérkezik, hogy ne lássuk
+   a WebView placeholder play ikonját az átmeneti pillanatban. */
+.kamera-valto-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 10;
+  color: white;
+}
+
+.kamera-valto-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.kamera-valto-szoveg {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+}
+
+.kamera-rec-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 13px;
+  /* sötét üveg + cyan keret, a digitális idő Orbitronnal (speedometer-stílus) */
+  background: rgba(10, 15, 17, 0.6);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #5EEAD4;
+  font-family: 'Orbitron', var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px rgba(45, 212, 191, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.rec-pont {
+  width: 9px;
+  height: 9px;
+  background: #FB4D5C;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(251, 77, 92, 0.9);
+  animation: rec-pulse 1s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.kamera-gombok {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.k-gomb {
+  flex: 1;
+  padding: 11px 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius-sm);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  backdrop-filter: blur(8px);
+}
+
+.k-gomb:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+.k-gomb-video { background: #ef4444; border-color: #ef4444; }
+.k-gomb-foto  { background: var(--accent); border-color: var(--accent); }
+.k-gomb-stop  { background: #ef4444; border-color: #ef4444; }
+.k-gomb-pause { background: #f59e0b; border-color: #f59e0b; }
+.k-gomb-csere, .k-gomb-be { flex: 0 0 44px; padding: 11px 6px; }
+/* Vaku "bekapcsolva" állapot a Munkafelvétel alsó gombsorában (a
+   .kamera-flash-sarok-on sárga tónusát követi). A JS már a k-gomb-flash-on
+   osztályt adja hozzá flashAktiv=true esetén — ez csak a hiányzó megjelenést pótolja. */
+.k-gomb-flash-on { background: #fbbf24; border-color: #fbbf24; color: #1f2937; }
+.kamera-fullscreen .kamera-gombok .k-gomb-flash-on { background: #fbbf24; border-color: #fbbf24; color: #1f2937; }
+
+/* ── COUNTDOWN OVERLAY ── */
+.kamera-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 5;
+  backdrop-filter: blur(4px);
+  gap: 16px;
+}
+
+.kamera-countdown-szam {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: 144px;
+  font-weight: 800;
+  color: #ECF7F5;
+  /* cyan neon glow (speedometer-stílus) */
+  text-shadow: 0 0 24px rgba(45, 212, 191, 0.9), 0 0 60px rgba(34, 211, 238, 0.6), 0 4px 30px rgba(0, 0, 0, 0.5);
+  animation: countdown-pulse 1s ease-in-out infinite;
+  line-height: 1;
+}
+
+@keyframes countdown-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.85); opacity: 0.7; }
+}
+
+.kamera-countdown-megszakit {
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+}
+
+.kamera-rec-szunet {
+  border-color: rgba(251, 191, 36, 0.55) !important;
+  color: #FBBF24 !important;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5) !important;
+}
+
+.kamera-rec-szunet .rec-pont {
+  animation: none !important;
+}
+
+/* ── MÉDIA LISTA ── */
+.media-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.media-elem {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.media-thumb {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.media-info {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.media-info span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-torol {
+  background: var(--error-bg);
+  border: 1px solid rgba(239,68,68,0.25);
+  color: var(--error);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.media-torol:active { transform: scale(0.9); }
+
+/* ── GOMBOK ── */
+.m-gomb {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.14s, opacity 0.14s, box-shadow 0.14s, background 0.14s;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+  position: relative;
+}
+
+.m-gomb:active { transform: scale(0.97); }
+
+.m-gomb-primary {
+  background: linear-gradient(135deg, #0d9488, #2dd4bf 70%, #5eead4);
+  color: white;
+  box-shadow: 0 3px 12px rgba(45,212,191,0.35), 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.m-gomb-primary:active {
+  background: linear-gradient(135deg, #0d9488, #0d9488);
+  box-shadow: 0 1px 6px rgba(45,212,191,0.25);
+}
+
+.m-gomb-ghost {
+  background: var(--surface);
+  color: var(--text2);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.m-gomb-ghost:active {
+  color: var(--accent);
+  border-color: var(--border2);
+  background: var(--accent-glow);
+}
+
+/* ── ÜZENETEK ── */
+.m-uzenet {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-uzenet-hiba {
+  background: var(--error-bg);
+  border: 1px solid rgba(239,68,68,0.25);
+  color: var(--error);
+}
+
+/* ── FEJLÉC (kis page header) ── */
+.m-fejlec {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.m-fejlec-ikon {
+  width: 42px;
+  height: 42px;
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-fejlec-szoveg { flex: 1; min-width: 0; }
+
+.m-fejlec-cim {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-fejlec-alcim {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ── SIKER OLDAL ── */
+.m-siker-oldal {
+  padding: 60px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.m-siker-ikon {
+  width: 84px;
+  height: 84px;
+  background: rgba(16,185,129,0.1);
+  border: 2px solid rgba(16,185,129,0.25);
+  color: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 0 32px rgba(16,185,129,0.18);
+}
+
+.m-siker-cim {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.m-siker-szoveg {
+  color: var(--text2);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+.m-id-doboz {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--text2);
+  word-break: break-all;
+  width: 100%;
+  max-width: 340px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ══════════════ UPLOAD STATUS BAR (FIXED ALJ) ══════════════ */
+.upload-status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border-top: 1px solid var(--border2);
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  z-index: 200;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.upload-status-tomör {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.upload-status-ikon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  border-radius: 10px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.upload-status-ikon-error { background: var(--error-bg); color: var(--error); }
+.upload-status-ikon-success { background: var(--success-bg); color: var(--success); }
+
+.upload-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--accent-glow-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.upload-status-szoveg { flex: 1; min-width: 0; }
+
+.upload-status-cim {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-status-alcim {
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-status-nyil {
+  color: var(--text3);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.upload-progress-csik {
+  height: 3px;
+  background: var(--accent-glow);
+  overflow: hidden;
+}
+
+.upload-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.3s ease;
+}
+
+.upload-reszletek {
+  padding: 8px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-job {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upload-job-success { border-color: rgba(16,185,129,0.35); background: var(--success-bg); }
+.upload-job-failed  { border-color: rgba(239,68,68,0.35); background: var(--error-bg); }
+.upload-job-uploading { border-color: var(--border2); }
+.upload-job-retrying { border-color: rgba(245,158,11,0.35); background: var(--warning-bg); }
+
+.upload-job-fej {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.upload-job-rendszam {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.upload-job-statusz {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.upload-job-statusz-success    { background: rgba(16,185,129,0.18); color: var(--success); }
+.upload-job-statusz-failed     { background: rgba(239,68,68,0.18); color: var(--error); }
+.upload-job-statusz-uploading  { background: var(--accent-glow-strong); color: var(--accent); }
+.upload-job-statusz-retrying   { background: rgba(245,158,11,0.18); color: var(--warning); }
+.upload-job-statusz-queued     { background: var(--surface2); color: var(--text2); }
+
+.upload-job-szoveg {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.4;
+}
+
+.upload-job-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.upload-job-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-job-btn:active { transform: scale(0.97); }
+
+.upload-job-btn-retry {
+  background: var(--accent-glow);
+  border-color: var(--border2);
+  color: var(--accent);
+}
+
+.upload-job-btn-felvesz {
+  background: var(--warning-bg);
+  border-color: rgba(245,158,11,0.3);
+  color: var(--warning);
+}
+
+.upload-job-btn-torles {
+  background: var(--error-bg);
+  border-color: rgba(239,68,68,0.3);
+  color: var(--error);
+}
+
+.upload-elvet-mind {
+  margin-top: 4px;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text2);
+  background: transparent;
+}
+
+.m-progress-wrap {
+  background: var(--surface2);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.m-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.3s ease;
+}
+
+.m-progress-text {
+  font-size: 12px;
+  color: var(--text2);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ── FORM-PÁROSÍTÁS RÁCS (Register/Videocheck) ──
+   Mobilon egy oszlopban egymás alatt (DOM-sorrend szerint), tableten/nagyobb
+   kijelzőn a benne lévő .m-form-csoport párok 2 oszlopba rendeződnek. */
+.m-form-grid {
+  display: flex;
+  flex-direction: column;
+}
+.m-form-grid .m-form-csoport { margin-bottom: 12px; }
+
+/* ══════════════ TABLET / SZÉLESEBB NÉZET ══════════════
+   A natív app elsődlegesen telefonon fut, de Capacitor Android tableten/nagyobb
+   WebView-ablakban is megnyílhat — ilyenkor a 520px-es fix oszlop feleslegesen
+   szűk keretbe zárná a tartalmat. ≥640px-től szélesebb, tudatosan tervezett
+   elrendezés (nem csak "összecsúszó" mobil nézet): bővebb konténer, kényelmesebb
+   térköz, 2 hasábos form-párosítás a rövidebb mezőknél. */
+@media (min-width: 640px) {
+  .mobil-app { max-width: 680px; }
+  .fomenu, .mobil-tartalom { padding-left: 28px; padding-right: 28px; }
+  .auth-oldal { padding-left: 34px; padding-right: 34px; }
+  .m-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .m-form-grid .m-form-csoport { margin-bottom: 0; }
+  .media-lista { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+@media (min-width: 900px) {
+  .mobil-app { max-width: 760px; }
+  .media-lista { grid-template-columns: 1fr 1fr 1fr; }
+}

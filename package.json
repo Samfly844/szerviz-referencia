@@ -1,0 +1,64 @@
+{
+  "name": "szerviz-v2-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run --passWithNoTests",
+    "test:security": "vitest run tests/security",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "prisma:generate": "prisma generate",
+    "db:seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/foundry-sdk": "^0.2.4",
+    "@anthropic-ai/sdk": "^0.96.0",
+    "@aws-sdk/client-s3": "^3.1045.0",
+    "@aws-sdk/lib-storage": "^3.1051.0",
+    "@aws-sdk/s3-request-presigner": "^3.1045.0",
+    "@prisma/client": "^6.7.0",
+    "@sentry/nextjs": "^10.56.0",
+    "@stripe/stripe-js": "^9.4.0",
+    "@types/qrcode": "^1.5.6",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
+    "next": "^15.3.1",
+    "pdf-lib": "^1.17.1",
+    "prisma": "^6.7.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^6.12.3",
+    "stripe": "^22.1.1",
+    "tailwind-merge": "^3.6.0",
+    "twilio": "^6.0.2",
+    "uuid": "^11.1.1",
+    "zod": "^3.24.4"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
+  },
+  "devDependencies": {
+    "@flydotio/dockerfile": "^0.7.10",
+    "@playwright/test": "^1.53.0",
+    "@types/node": "^22.15.17",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/uuid": "^10.0.0",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "^15.3.1",
+    "node-mocks-http": "^1.17.2",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

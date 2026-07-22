@@ -1,0 +1,29 @@
+{
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": ["mobilapp/**", "node_modules/**", ".next/**", "public/**"],
+  "rules": {
+    "react/no-unescaped-entities": "off",
+    "react/forbid-dom-props": [
+      "warn",
+      {
+        "forbid": [
+          {
+            "propName": "style",
+            "message": "Inline style helyett külön CSS-fájl/module-t használj (kivétel: futásidőben számított dinamikus érték). Lásd CLAUDE.md / agent-konvenciók."
+          }
+        ]
+      }
+    ],
+    "react/forbid-component-props": [
+      "warn",
+      {
+        "forbid": [
+          {
+            "propName": "style",
+            "message": "Inline style helyett külön CSS-fájl/module-t használj (kivétel: futásidőben számított dinamikus érték)."
+          }
+        ]
+      }
+    ]
+  }
+}

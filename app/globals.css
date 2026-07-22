@@ -1,0 +1,3392 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind utilities;
+
+:root {
+  /* ── Core Palette – VideoCheck Teal/Cyan "Ardentis" Design System ── */
+  --accent: #2DD4BF;
+  --accent2: #5EEAD4;
+  --accent-deep: #0D9488;
+  --cyan: #22D3EE;
+  --accent-glow: rgba(45,212,191,0.14);
+  --accent-glow-strong: rgba(45,212,191,0.28);
+  --accent-soft: rgba(45,212,191,0.12);
+  --cyan-soft: rgba(34,211,238,0.12);
+
+  --success: #34D399;
+  --success-bg: rgba(52,211,153,0.10);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251,191,36,0.10);
+  --error: #FB7185;
+  --error-bg: rgba(251,113,133,0.10);
+
+  /* Backgrounds — teal-tinted dark (Ardentis DS) */
+  --bg: #0A0F11;
+  --bg2: #101A1C;
+  --surface: #101A1C;
+  --surface2: #16282B;
+
+  /* Surface system — 3 elevation levels */
+  --s1: #0A0F11;
+  --s2: #101A1C;
+  --s3: #1C3236;
+  --s3-hover: #234044;
+  --surface-cold: #101A1C;
+  --surface-warm: #16282B;
+
+  /* Borders */
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(45,212,191,0.22);
+
+  /* Text */
+  --text: #ECF7F5;
+  --text2: rgba(236,247,245,0.58);
+  --text3: rgba(236,247,245,0.32);
+
+  /* Radius */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 60px rgba(0,0,0,0.6);
+  --shadow-blue: 0 4px 24px rgba(45,212,191,0.15);
+  --shadow-blue-lg: 0 12px 48px rgba(45,212,191,0.20);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.25);
+  --shadow-elevated: 0 4px 28px rgba(0,0,0,0.45), 0 1px 6px rgba(0,0,0,0.3);
+
+  /* Typography */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Technikai/HUD-jellegű mono betűréteg — timecode-, eyebrow- és adatcímkékhez.
+     Ugyanaz a stack, mint a landing page bizonyíték-koncepciójában, formai (nem színbeli)
+     rokonságot teremtve a dashboard és a marketing felület között. */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Nav */
+  --nav-bg: rgba(15,15,15,0.92);
+
+  /* Sidebar */
+  --sidebar-bg: #101010;
+  --sidebar-text: rgba(148,163,184,0.65);
+  --sidebar-active: #5EEAD4;
+  --sidebar-active-bg: rgba(45,212,191,0.15);
+  --sidebar-hover-bg: rgba(255,255,255,0.04);
+  --sidebar-border: rgba(255,255,255,0.055);
+  --sidebar-label: rgba(148,163,184,0.3);
+  /* Elevated + icon box */
+  --surface-elevated: #252525;
+  --icon-box-bg: rgba(45,212,191,0.08);
+  --icon-box-border: rgba(45,212,191,0.18);
+
+  /* Semantic color shorthands */
+  --c-success-bg: rgba(16,185,129,0.08);
+  --c-success-border: rgba(16,185,129,0.22);
+  --c-warning-bg: rgba(245,158,11,0.08);
+  --c-warning-border: rgba(245,158,11,0.22);
+  --c-error-bg: rgba(239,68,68,0.08);
+  --c-error-border: rgba(239,68,68,0.22);
+}
+
+/* ── LIGHT THEME (PayU-inspired) ── */
+/* Light módban semleges szürke/fekete az accent — nincs cyan/kék kiemelés.
+   A hover-hátterek (--accent-glow*) és a kiemelt felületek is semleges szürkék. */
+[data-theme="light"] {
+  --accent: #1f2937;
+  --accent2: #4b5563;
+  --accent-deep: #111827;
+  --cyan: #374151;
+  --accent-glow: rgba(17,24,39,0.06);
+  --accent-glow-strong: rgba(17,24,39,0.12);
+  --accent-soft: rgba(17,24,39,0.05);
+  --cyan-soft: rgba(17,24,39,0.05);
+
+  --success: #10b981;
+  --success-bg: rgba(16,185,129,0.10);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245,158,11,0.10);
+  --error: #ef4444;
+  --error-bg: rgba(239,68,68,0.10);
+
+  --bg: #f9fafb;
+  --bg2: #f3f4f6;
+  --surface: #ffffff;
+  --surface2: #f9fafb;
+
+  --s1: #f9fafb;
+  --s2: #f3f4f6;
+  --s3: #e5e7eb;
+  --s3-hover: #d1d5db;
+  --surface-cold: #f3f4f6;
+  --surface-warm: #ffffff;
+  --surface-elevated: #ffffff;
+
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(17,24,39,0.18);
+
+  --text: #111827;
+  --text2: rgba(17,24,39,0.60);
+  --text3: rgba(17,24,39,0.35);
+
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --shadow-blue: 0 4px 24px rgba(0,0,0,0.10);
+  --shadow-blue-lg: 0 12px 48px rgba(0,0,0,0.14);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 8px rgba(0,0,0,0.04);
+  --shadow-elevated: 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+
+  --nav-bg: rgba(255,255,255,0.92);
+
+  --sidebar-bg: #f5f7fa;
+  --sidebar-text: rgba(55,65,81,0.70);
+  --sidebar-active: #111827;
+  --sidebar-active-bg: rgba(17,24,39,0.07);
+  --sidebar-hover-bg: rgba(0,0,0,0.04);
+  --sidebar-border: rgba(0,0,0,0.07);
+  --sidebar-label: rgba(55,65,81,0.40);
+  --icon-box-bg: rgba(17,24,39,0.05);
+  --icon-box-border: rgba(17,24,39,0.14);
+
+  --c-success-bg: rgba(16,185,129,0.08);
+  --c-success-border: rgba(16,185,129,0.20);
+  --c-warning-bg: rgba(245,158,11,0.08);
+  --c-warning-border: rgba(245,158,11,0.20);
+  --c-error-bg: rgba(239,68,68,0.08);
+  --c-error-border: rgba(239,68,68,0.20);
+}
+
+/* ── LIGHT THEME: hardcode-olt teal/cyan literálok semlegesítése ──
+   A :root/dark változatlan; csak light módban kapnak semleges szürke felülírást
+   azok az elemek, amelyek fix teal hexet használnak (nem CSS-változót). */
+[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(17,24,39,0.18), 0 1px 3px rgba(0,0,0,0.08);
+}
+[data-theme="light"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  box-shadow: 0 6px 24px rgba(17,24,39,0.22), 0 2px 6px rgba(0,0,0,0.10);
+}
+
+/* Dátum/idő/select natív ikonok: teal stroke → semleges szürke (#4b5563) */
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+[data-theme="light"] input[type="month"]::-webkit-calendar-picker-indicator,
+[data-theme="light"] input[type="week"]::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");
+}
+[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+}
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator:hover,
+[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator:hover,
+[data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+[data-theme="light"] input[type="month"]::-webkit-calendar-picker-indicator:hover,
+[data-theme="light"] input[type="week"]::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(17,24,39,0.10);
+}
+[data-theme="light"] select.input,
+[data-theme="light"] .input[type="select"],
+[data-theme="light"] select.select {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Cyan/teal státusz badge-ek → semleges szürke (a színes szemantikus badge-ek maradnak) */
+[data-theme="light"] .badge-uj,
+[data-theme="light"] .badge-trial,
+[data-theme="light"] .badge-teszt,
+[data-theme="light"] .badge-diagnosztika {
+  background: rgba(17,24,39,0.06);
+  color: #374151;
+  border-color: rgba(17,24,39,0.18);
+}
+
+/* Workshop-szűrő chip aktív állapot: teal → semleges szürke */
+[data-theme="light"] .ws-filter-chip.active {
+  background: rgba(17,24,39,0.08);
+  border-color: rgba(17,24,39,0.22);
+  color: #1f2937;
+}
+
+/* Dashboard donut-gradiens (teal→kék) → semleges szürke skála light módban.
+   A stop-color valódi CSS-property, felülírja a stopColor presentation attribútumot. */
+[data-theme="light"] #dgrad stop:nth-child(1) { stop-color: #6b7280; }
+[data-theme="light"] #dgrad stop:nth-child(2) { stop-color: #4b5563; }
+[data-theme="light"] #dgrad stop:nth-child(3) { stop-color: #111827; }
+
+/* Sidebar logó: fekete (nincs cyan glow) */
+[data-theme="light"] .sidebar-logo-img {
+  filter: brightness(0);
+}
+
+/* Sidebar icon box: látható light módban */
+[data-theme="light"] .sidebar-link .icon {
+  background: rgba(17,24,39,0.04);
+  border-color: rgba(17,24,39,0.10);
+}
+
+/* Sidebar link hover: semleges szürke, látható szöveg */
+[data-theme="light"] .sidebar-link:hover {
+  background: rgba(17,24,39,0.06);
+  color: #111827;
+  text-shadow: none;
+  box-shadow: none;
+}
+[data-theme="light"] .sidebar-link:not(.locked):hover .icon {
+  background: rgba(17,24,39,0.08);
+  border-color: rgba(17,24,39,0.14);
+  color: #111827;
+  box-shadow: none;
+}
+
+/* Sidebar aktív link: semleges szürke */
+[data-theme="light"] .sidebar-link.active {
+  background: rgba(17,24,39,0.08);
+  color: #111827;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px rgba(17,24,39,0.14);
+}
+[data-theme="light"] .sidebar-link.active .icon {
+  background: rgba(17,24,39,0.10);
+  color: #111827;
+  border-color: rgba(17,24,39,0.16);
+  box-shadow: none;
+}
+
+/* ── DARK THEME alias (jelenlegi :root design) ── */
+[data-theme="dark"] {
+  --accent: #2DD4BF;
+  --accent2: #5EEAD4;
+  --accent-deep: #0D9488;
+  --cyan: #22D3EE;
+  --accent-glow: rgba(45,212,191,0.14);
+  --accent-glow-strong: rgba(45,212,191,0.28);
+  --accent-soft: rgba(45,212,191,0.12);
+  --cyan-soft: rgba(34,211,238,0.12);
+
+  --success: #34D399;
+  --success-bg: rgba(52,211,153,0.10);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251,191,36,0.10);
+  --error: #FB7185;
+  --error-bg: rgba(251,113,133,0.10);
+
+  --bg: #0A0F11;
+  --bg2: #101A1C;
+  --surface: #101A1C;
+  --surface2: #16282B;
+
+  --s1: #0A0F11;
+  --s2: #101A1C;
+  --s3: #1C3236;
+  --s3-hover: #234044;
+  --surface-cold: #101A1C;
+  --surface-warm: #16282B;
+  --surface-elevated: #252525;
+
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(45,212,191,0.22);
+
+  --text: #ECF7F5;
+  --text2: rgba(236,247,245,0.58);
+  --text3: rgba(236,247,245,0.32);
+
+  --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 60px rgba(0,0,0,0.6);
+  --shadow-blue: 0 4px 24px rgba(45,212,191,0.15);
+  --shadow-blue-lg: 0 12px 48px rgba(45,212,191,0.20);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.25);
+  --shadow-elevated: 0 4px 28px rgba(0,0,0,0.45), 0 1px 6px rgba(0,0,0,0.3);
+
+  --nav-bg: rgba(15,15,15,0.92);
+
+  --sidebar-bg: #101010;
+  --sidebar-text: rgba(148,163,184,0.65);
+  --sidebar-active: #5EEAD4;
+  --sidebar-active-bg: rgba(45,212,191,0.15);
+  --sidebar-hover-bg: rgba(255,255,255,0.04);
+  --sidebar-border: rgba(255,255,255,0.055);
+  --sidebar-label: rgba(148,163,184,0.3);
+  --icon-box-bg: rgba(45,212,191,0.08);
+  --icon-box-border: rgba(45,212,191,0.18);
+
+  --c-success-bg: rgba(16,185,129,0.08);
+  --c-success-border: rgba(16,185,129,0.22);
+  --c-warning-bg: rgba(245,158,11,0.08);
+  --c-warning-border: rgba(245,158,11,0.22);
+  --c-error-bg: rgba(239,68,68,0.08);
+  --c-error-border: rgba(239,68,68,0.22);
+}
+
+/* ── MOTION SYSTEM ── */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── RESET ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(800px 460px at 14% -6%, rgba(45,212,191,0.08), transparent 60%),
+    radial-gradient(700px 460px at 100% 0%, rgba(34,211,238,0.05), transparent 55%),
+    radial-gradient(ellipse 78% 82% at 50% 38%, #0A0F11 0%, #0B1416 42%, #0E1B1E 100%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light mode body — felülírja a hardcoded dark gradient hátteret */
+html[data-theme="light"] body {
+  background: #f9fafb;
+  color: var(--text);
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+
+.grid { display: grid; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ── SPACING ── */
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mt-12 { margin-top: 3rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ── TEXT ── */
+.text-sm  { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg  { font-size: 1.125rem; }
+.text-xl  { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.875rem; }
+.text-4xl { font-size: 2.25rem; }
+.text-5xl { font-size: 3rem; }
+.font-medium  { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-muted { color: var(--text2); }
+.text-accent { color: var(--accent); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error { color: var(--error); }
+.line-through { text-decoration: line-through; }
+.uppercase { text-transform: uppercase; }
+.tracking-wide { letter-spacing: 0.05em; }
+
+/* ── SIZING ── */
+.w-full { width: 100%; }
+.max-w-sm { max-width: 28rem; }
+.max-w-md { max-width: 36rem; }
+.max-w-lg { max-width: 48rem; }
+.max-w-xl { max-width: 56rem; }
+.min-h-screen { min-height: 100vh; }
+
+/* ── BORDERS / RADIUS ── */
+.rounded { border-radius: var(--radius-sm); }
+.rounded-lg { border-radius: var(--radius); }
+.rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border); }
+.border-accent { border-color: var(--accent); }
+
+/* ── SHADOWS ── */
+.shadow { box-shadow: var(--shadow); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #0D9488 0%, #2DD4BF 55%, #5EEAD4 100%);
+  color: #0A0F11;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(45,212,191,0.35), 0 1px 3px rgba(0,0,0,0.2);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(45,212,191,0.5), 0 2px 6px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #0D9488 0%, #2DD4BF 45%, #22D3EE 100%);
+}
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text2);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface2);
+  color: var(--text);
+  border-color: var(--border2);
+}
+
+.btn-danger { background: var(--error); color: #fff; }
+.btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.btn-sm  { padding: 0.4rem 0.9rem; font-size: 0.8125rem; }
+.btn-lg  { padding: 0.85rem 2rem; font-size: 1rem; }
+.btn-full { width: 100%; }
+
+/* ── CARDS ── */
+.card {
+  border-radius: var(--radius);
+  /* Defi-stílusú világító perem: erős cyan glow a bal-felső ÉS jobb-alsó sarkon */
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg,
+      rgba(94,234,212,0.55) 0%,
+      rgba(45,212,191,0.16) 18%,
+      transparent 42%,
+      transparent 58%,
+      rgba(45,212,191,0.16) 82%,
+      rgba(94,234,212,0.55) 100%) border-box;
+  border: 1px solid transparent;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-elevated), 0 0 0 1px rgba(45,212,191,0.22), 0 0 28px -8px rgba(45,212,191,0.18);
+}
+.card:hover .icon-box {
+  background: rgba(45,212,191,0.16);
+  border-color: rgba(45,212,191,0.32);
+  box-shadow: 0 0 14px rgba(45,212,191,0.28);
+}
+.card-hover { transition: all 0.2s ease; cursor: pointer; }
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue), 0 0 28px -8px rgba(45,212,191,0.2);
+}
+
+/* ── FORM ELEMENTS ── */
+.form-group { display: flex; flex-direction: column; gap: 0.375rem; }
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.01em;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 0.65rem 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.input::placeholder { color: var(--text3); }
+.select option { background: var(--surface); color: var(--text); }
+.input-error { border-color: var(--error) !important; }
+.field-error { font-size: 0.8125rem; color: #f87171; margin-top: 0.2rem; }
+.textarea { resize: vertical; min-height: 100px; }
+
+/* Böngésző autofill — sötét háttér megtartása (különben fehér/sárga lesz) */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg2) inset;
+  box-shadow: 0 0 0 1000px var(--bg2) inset;
+  caret-color: var(--text);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ───────────────────────────────────────────────
+   Natív arrow-vezérlők egységes design rendszere
+   (date/time picker, number spinner, select arrow)
+   ─────────────────────────────────────────────── */
+
+/* Date/Time input — naptár / óra ikon.
+   Egyedi teal SVG-vel (nem natív glyph + invert), így color-scheme: dark
+   mellett is mindig látható marad — a korábbi invert dupla-inverziót okozott. */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.85;
+  padding: 4px;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");
+}
+input[type="time"]::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="month"]::-webkit-calendar-picker-indicator:hover,
+input[type="week"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background-color: rgba(45,212,191,0.18);
+}
+
+/* Dark módban a natív date/select/time picker OS-szintű dark megjelenés */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color-scheme: dark;
+}
+
+/* Heti nézet üres cella — hover visszajelzés a foglaláshoz */
+.weekcell { transition: background 0.1s; }
+.weekcell:hover { background: var(--accent-glow); }
+
+/* Number input — fel/le nyíl gomb */
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox: alapból elrejti, hover-en nem szép */
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: inner-spin-button;
+  opacity: 0.45;
+  height: calc(100% - 4px);
+  cursor: pointer;
+  filter: invert(1) brightness(1.5);
+  transition: opacity 0.15s;
+}
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:focus::-webkit-inner-spin-button {
+  opacity: 1;
+}
+/* Number input Firefox hover-en mutassa a spinnert */
+@-moz-document url-prefix() {
+  input[type="number"]:hover,
+  input[type="number"]:focus { -moz-appearance: number-input; }
+}
+
+/* Natív léptetőnyíl teljes elrejtése ott, ahol saját +/- vezérlő van
+   (különben kitakarja a beírt értéket, pl. "1,5" → az 5-ös eltűnik) */
+.no-spin::-webkit-inner-spin-button,
+.no-spin::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  display: none;
+}
+.no-spin { -moz-appearance: textfield; }
+
+/* Select dropdown — custom chevron arrow */
+select.input,
+.input[type="select"],
+select.select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 14px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  transition: background-position 0.18s, border-color 0.2s, box-shadow 0.2s;
+}
+select.input:hover,
+select.select:hover { background-position: right 0.7rem center; }
+select.input:focus,
+select.select:focus {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ── BADGES ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+/* Soft status dot */
+.badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  flex-shrink: 0;
+  display: none; /* csak .badge-dot osztálynál aktiválódik */
+}
+.badge-dot::before { display: inline-block; }
+
+.badge-uj         { background: rgba(45,212,191,0.12);  color: #5EEAD4;  border: 1px solid rgba(45,212,191,0.22); }
+.badge-elemzett   { background: rgba(139,92,246,0.12);  color: #c4b5fd;  border: 1px solid rgba(139,92,246,0.22); }
+.badge-kikulve    { background: rgba(245,158,11,0.12);  color: #fcd34d;  border: 1px solid rgba(245,158,11,0.22); }
+.badge-elfogadva  { background: rgba(16,185,129,0.12);  color: #6ee7b7;  border: 1px solid rgba(16,185,129,0.22); }
+.badge-elutasitva { background: rgba(239,68,68,0.12);   color: #fca5a5;  border: 1px solid rgba(239,68,68,0.22); }
+.badge-trial      { background: rgba(45,212,191,0.1);   color: #5EEAD4;  border: 1px solid rgba(45,212,191,0.22); }
+.badge-active     { background: rgba(16,185,129,0.12);  color: #6ee7b7;  border: 1px solid rgba(16,185,129,0.22); }
+.badge-warning    { background: rgba(245,158,11,0.12);  color: #fcd34d;  border: 1px solid rgba(245,158,11,0.22); }
+
+/* ── NAVIGATION (Landing) ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 48px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.nav-logo-box {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 12px rgba(45,212,191,0.3);
+}
+.nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.9375rem; font-weight: 500; color: var(--text2); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+/* ── HERO ── */
+.hero {
+  padding: 100px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45,212,191,0.1), transparent);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(45,212,191,0.08);
+  border: 1px solid rgba(45,212,191,0.25);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent2);
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, var(--text) 40%, var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.125rem;
+  color: var(--text2);
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ── SECTIONS ── */
+.section { padding: 80px 0; }
+.section-alt { background: var(--surface2); }
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.section-subtitle {
+  text-align: center;
+  color: var(--text2);
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+/* ── FEATURE CARDS ── */
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: all 0.25s;
+}
+.feature-card:hover {
+  border-color: rgba(45,212,191,0.35);
+  box-shadow: 0 8px 32px var(--accent-glow);
+  transform: translateY(-3px);
+}
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(45,212,191,0.1);
+  border: 1px solid rgba(45,212,191,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 1rem;
+}
+
+/* ── PRICING ── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+.pricing-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 2rem;
+  position: relative;
+  transition: all 0.2s;
+}
+.pricing-card.popular {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-blue-lg);
+}
+.pricing-popular-badge {
+  position: absolute;
+  top: -13px; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.9rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.pricing-name   { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.25rem; }
+.pricing-desc   { font-size: 0.875rem; color: var(--text2); margin-bottom: 1.5rem; }
+.pricing-price  { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+.pricing-period { font-size: 0.875rem; color: var(--text2); margin-bottom: 1.75rem; }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+.pricing-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+.pricing-features li .check { color: var(--success); font-size: 1rem; }
+.pricing-features li .cross { color: var(--text3); font-size: 1rem; }
+.pricing-features li.missing { color: var(--text2); }
+
+/* ── DASH CALLOUT (egységes info/figyelmeztető sáv a dashboard shellben) ──
+   Használat: layout.tsx globális/karbantartás/email-megerősítés/setup-fee sávok,
+   MfaNudge, OnboardingSection fejléce. Modifierek: -warning, -danger. */
+.dash-callout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--icon-box-border);
+  background: var(--accent-soft);
+  padding: 0.7rem 1rem;
+}
+.dash-callout-warning { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+.dash-callout-danger  { border-color: rgba(239,68,68,0.3);  background: rgba(239,68,68,0.08); }
+.dash-callout-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--icon-box-bg);
+  border: 1px solid var(--icon-box-border);
+  color: var(--accent);
+}
+.dash-callout-warning .dash-callout-icon { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.28); color: #f59e0b; }
+.dash-callout-danger  .dash-callout-icon { background: rgba(239,68,68,0.12);  border-color: rgba(239,68,68,0.28);  color: #fca5a5; }
+.dash-callout-body { flex: 1; min-width: 220px; }
+.dash-callout-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dash-callout-desc { font-size: 0.78125rem; color: var(--text2); margin-top: 1px; line-height: 1.4; }
+.dash-callout-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.dash-callout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .dash-callout { padding: 0.65rem 0.8rem; }
+  .dash-callout-actions { width: 100%; }
+  .dash-callout-actions .btn { flex: 1; }
+}
+
+/* ── TRIAL BADGE ── */
+.trial-banner {
+  background: rgba(45,212,191,0.06);
+  border: 1px solid rgba(45,212,191,0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.trial-banner .trial-text { font-size: 0.875rem; font-weight: 600; color: var(--accent2); }
+.trial-banner .trial-sub  { font-size: 0.8125rem; color: var(--text2); margin-top: 0.1rem; }
+
+/* ── DASHBOARD LAYOUT ── */
+.dashboard-layout { display: flex; min-height: 100vh; background: transparent; position: relative; }
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid var(--sidebar-border);
+  z-index: 60;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+  box-shadow: 1px 0 32px rgba(0,0,0,0.25);
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  z-index: 55;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sidebar-close-btn {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  z-index: 2;
+}
+.sidebar-close-btn:hover { background: var(--sidebar-hover-bg); color: var(--text); }
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* logó vízszintesen középre */
+  gap: 10px;
+  padding: 1.5rem 1.25rem; /* szimmetrikus, a desktop toggle abszolút pozícionált */
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+  border-bottom: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+.sidebar-logo-box {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(45,212,191,0.3);
+}
+.sidebar-logo-img {
+  height: 76px;
+  width: auto;
+  display: block;
+  /* fekete logó → világos, cyan ragyogással a sötét háttéren */
+  filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(45,212,191,0.55)) drop-shadow(0 0 2px rgba(34,211,238,0.6));
+  transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-nav { flex: 1; padding: 0.5rem 0.75rem; overflow-y: auto; }
+
+.sidebar-section-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--sidebar-label);
+  padding: 1rem 0.5rem 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sidebar-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sidebar-border);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8375rem;
+  font-weight: 500;
+  color: var(--sidebar-text);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 1px;
+}
+.sidebar-link:hover {
+  background: rgba(45,212,191,0.08);
+  /* világító cyan szöveg (Behance glowing-buttons referencia) */
+  color: #EAFFFB;
+  text-shadow: 0 0 8px rgba(94,234,212,0.85), 0 0 18px rgba(45,212,191,0.5);
+  box-shadow: inset 0 0 0 1px rgba(45,212,191,0.22);
+}
+.sidebar-link.active {
+  background: rgba(45,212,191,0.14);
+  color: #EAFFFB;
+  text-shadow: 0 0 8px rgba(94,234,212,0.7), 0 0 16px rgba(45,212,191,0.4);
+  font-weight: 600;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.28), 0 2px 16px rgba(45,212,191,0.12), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+/* Aktív oldal jelzése — vékony akcens-sáv a link bal szélén (Linear/Attio-mintázat) */
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sidebar-active);
+  box-shadow: 0 0 8px rgba(45,212,191,0.5);
+}
+.sidebar-link.active .icon {
+  background: rgba(45,212,191,0.22);
+  color: var(--accent2);
+  border-color: rgba(45,212,191,0.3);
+  box-shadow: 0 0 12px rgba(45,212,191,0.3);
+}
+.sidebar-link:not(.locked):hover .icon {
+  background: rgba(45,212,191,0.12);
+  border-color: rgba(45,212,191,0.18);
+  color: var(--accent2);
+  box-shadow: 0 0 8px rgba(45,212,191,0.25);
+}
+.sidebar-link.locked { opacity: 0.38; cursor: default; }
+.sidebar-link .icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: currentColor;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.055);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.sidebar-link .lock-icon {
+  margin-left: auto;
+  opacity: 0.55;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sidebar-footer {
+  padding: 0.875rem;
+  border-top: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+.sidebar-user { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; }
+.sidebar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.sidebar-user-info { flex: 1; min-width: 0; }
+.sidebar-user-name  { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-user-email { font-size: 0.7rem; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── SIDEBAR STATUS CARD (trial / expired / locked-access értesítők a footerben) ──
+   Egységes, ikon-boxos felépítés a korábbi ad-hoc inline style blokkok helyett. */
+.sidebar-status-card {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--icon-box-border);
+  background: var(--accent-soft);
+}
+.sidebar-status-card-danger {
+  border-color: rgba(239,68,68,0.22);
+  background: rgba(239,68,68,0.07);
+}
+.sidebar-status-card-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(45,212,191,0.14);
+  color: var(--sidebar-active);
+}
+.sidebar-status-card-danger .sidebar-status-card-icon {
+  background: rgba(239,68,68,0.14);
+  color: #fca5a5;
+}
+.sidebar-status-card-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sidebar-active);
+  line-height: 1.3;
+}
+.sidebar-status-card-danger .sidebar-status-card-title { color: #fca5a5; }
+.sidebar-status-card-desc {
+  font-size: 0.7rem;
+  color: var(--sidebar-text);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+.sidebar-status-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sidebar-active);
+  margin-top: 0.3rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1; min-width: 0; display: flex; flex-direction: column;
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 90% 0%, rgba(45,212,191,0.12), transparent 35%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(45,212,191,0.05), transparent);
+}
+
+.page-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.375rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.2px;
+}
+.page-title svg { color: var(--accent); flex-shrink: 0; }
+.page-subtitle { font-size: 0.875rem; color: var(--text2); margin-top: 0.15rem; line-height: 1.5; }
+.page-body { padding: 1.75rem 2rem; flex: 1; }
+
+/* ── DASHBOARD HERO (operational greeting) ── */
+.dashboard-hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.75rem 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.dashboard-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(45,212,191,0.06), transparent);
+  pointer-events: none;
+}
+.dashboard-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  position: relative;
+}
+/* Technikai eyebrow-címke a hero fölött — a landing HUD-monospace motívum
+   tipográfiai (nem szín-) rokona, a dashboard saját teal accent-jével. */
+.dashboard-hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 0.375rem;
+}
+.dashboard-hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow-strong);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-hero-eyebrow-dot { animation: heroDotPulse 2.4s ease-in-out infinite; }
+}
+@keyframes heroDotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.dashboard-hero-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.625rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+}
+.dashboard-hero-date {
+  font-size: 0.8125rem;
+  color: var(--text2);
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dashboard-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.125rem;
+  flex-wrap: wrap;
+}
+.hero-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero-stat-chip:hover { transform: translateY(-1px); }
+.hero-stat-chip-total    { background: rgba(45,212,191,0.08);  color: var(--accent2);   border-color: rgba(45,212,191,0.2);  }
+.hero-stat-chip-pending  { background: rgba(245,158,11,0.08);  color: #fcd34d;          border-color: rgba(245,158,11,0.22); }
+.hero-stat-chip-sent     { background: rgba(139,92,246,0.08);  color: #c4b5fd;          border-color: rgba(139,92,246,0.2);  }
+.hero-stat-chip-accepted { background: rgba(16,185,129,0.08);  color: #6ee7b7;          border-color: rgba(16,185,129,0.22); }
+.hero-stat-chip-rate     { background: rgba(16,185,129,0.1);   color: #34d399;          border-color: rgba(16,185,129,0.25); font-size: 0.875rem; font-weight: 700; }
+
+/* ── ACTIVITY ROW (recent items) ── */
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s, transform 0.1s;
+  margin: 0 -0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.activity-row:last-child { border-bottom: none; }
+.activity-row:hover {
+  background: rgba(45,212,191,0.06);
+  transform: translateX(2px);
+}
+.activity-thumb {
+  width: 44px;
+  height: 34px;
+  background: linear-gradient(135deg, rgba(45,212,191,0.14), var(--surface2));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.activity-plate {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.75px;
+  color: var(--text);
+}
+.activity-meta {
+  font-size: 0.75rem;
+  color: var(--text2);
+  margin-top: 1px;
+}
+
+/* ── CARD EYEBROW (kis mono felirat kártya-címek fölött, HUD-motívum) ── */
+.card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+/* ── CHART PREMIUM ── */
+.chart-premium {
+  width: 100%;
+  overflow: visible;
+}
+.chart-premium-area {
+  fill: url(#chartAreaGrad);
+  opacity: 0.7;
+}
+.chart-premium-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart-premium-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r 0.15s;
+}
+.chart-premium-dot:hover { r: 5; }
+.chart-label-x {
+  font-size: 9px;
+  fill: var(--text3);
+  font-family: var(--font-body);
+  text-anchor: middle;
+}
+.chart-label-y {
+  font-size: 9px;
+  fill: var(--text3);
+  font-family: var(--font-body);
+  text-anchor: end;
+}
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* ── STATS GRID ── */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.stat-card {
+  border-radius: var(--radius);
+  /* Defi-perem: TL + BR sarok glow (mint a kártyáknál) */
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg,
+      rgba(94,234,212,0.55) 0%,
+      rgba(45,212,191,0.16) 18%,
+      transparent 42%,
+      transparent 58%,
+      rgba(45,212,191,0.16) 82%,
+      rgba(94,234,212,0.55) 100%) border-box;
+  border: 1px solid transparent;
+  padding: 1.375rem 1.5rem 0.875rem;
+  transition: transform 0.22s cubic-bezier(0.2,0.7,0.3,1), box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+/* Radiális belső ragyogás hoverre */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px 170px at 82% -20%, var(--accent-glow-strong), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+/* Világító felső szegély-vonal */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  box-shadow: 0 0 16px var(--accent-glow-strong);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: 0 26px 52px -14px rgba(0,0,0,0.65), 0 0 0 1px rgba(45,212,191,0.42), 0 0 34px -8px var(--accent-glow-strong), inset 0 1px 0 rgba(255,255,255,0.09);
+}
+.stat-card:hover::after { opacity: 1; }
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover .stat-number { color: var(--accent2); transition: color 0.25s; }
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--icon-box-bg);
+  border: 1px solid var(--icon-box-border);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.stat-card:hover .stat-icon {
+  box-shadow: 0 0 12px rgba(45,212,191,0.2);
+  background: rgba(45,212,191,0.14);
+}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.stat-label  { font-size: 0.8125rem; color: var(--text2); margin-top: 0.35rem; font-weight: 500; letter-spacing: 0.01em; }
+
+/* ── TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 0.875rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: rgba(255,255,255,0.013); }
+tbody tr:hover { background: rgba(45,212,191,0.07); }
+
+/* ── ADD-ON kártyák + gombok (hover) ── */
+.addon-card { transition: transform 0.15s cubic-bezier(0.4,0,0.2,1), border-color 0.15s, box-shadow 0.15s; position: relative; }
+.addon-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(45,212,191,0.42);
+  box-shadow: var(--shadow-blue-lg), 0 0 32px -10px rgba(45,212,191,0.22);
+}
+.addon-card:hover .icon-box {
+  background: rgba(45,212,191,0.18);
+  border-color: rgba(45,212,191,0.35);
+  box-shadow: 0 0 16px rgba(45,212,191,0.32);
+}
+.addon-btn { transition: filter 0.15s, background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s; }
+.addon-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,212,191,0.25); }
+.addon-btn:active:not(:disabled) { transform: translateY(0); filter: brightness(0.97); }
+
+/* ── CHART (bar legacy) ── */
+.chart-wrap { display: flex; align-items: flex-end; gap: 6px; height: 100px; padding: 0 0 0.5rem; }
+.chart-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+.chart-bar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent), rgba(45,212,191,0.4));
+  border-radius: 5px 5px 0 0;
+  min-height: 4px;
+  transition: height 0.4s ease, opacity 0.2s;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.chart-bar:hover { opacity: 1; box-shadow: 0 0 12px rgba(45,212,191,0.4); }
+.chart-label { font-size: 0.625rem; color: var(--text3); }
+
+/* ── PLAN GATE ── */
+.plan-gate {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border2);
+}
+.plan-gate-icon { margin-bottom: 1rem; display: flex; justify-content: center; }
+.plan-gate h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.plan-gate p {
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── ALERTS ── */
+.alert {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  border: 1px solid;
+}
+.alert-error   { background: rgba(239,68,68,0.08);   border-color: rgba(239,68,68,0.2);   color: #fca5a5; }
+.alert-success { background: rgba(16,185,129,0.08);  border-color: rgba(16,185,129,0.2);  color: #6ee7b7; }
+.alert-warning { background: rgba(245,158,11,0.08);  border-color: rgba(245,158,11,0.25); color: #fcd34d; }
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.modal {
+  background: rgba(21,19,15,0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(45,212,191,0.15);
+  border-radius: var(--radius);
+  padding: 2rem;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.modal-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+
+/* ── FILE DROP ── */
+.drop-zone {
+  border: 2px dashed var(--border2);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.drop-zone:hover, .drop-zone.active {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ── MOT EXPIRY ── */
+.mot-ok      { color: var(--success); }
+.mot-warning { color: var(--warning); }
+.mot-expired { color: var(--error);   }
+
+/* ── AUTH PAGES ── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.auth-page::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -20%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(45,212,191,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.auth-page::after {
+  content: '';
+  position: absolute;
+  bottom: -20%; left: -15%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(45,212,191,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-xl);
+  padding: 2.75rem;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(45,212,191,0.06);
+  position: relative;
+  z-index: 1;
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text);
+}
+.auth-logo-box {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(45,212,191,0.35);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--text3);
+  font-size: 0.8125rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── AUTH FORM — landing-brand harmonizáció ──────────────────────────────────
+   Kizárólag a ".auth-brand-vc" / ".auth-brand-vc-card" kettős-class-szal ellátott
+   elemekre hat (app/_components/AuthForm.tsx) — a többi auth-oldal (accept-invite,
+   forgot-password, reset-password, verify-email-pending), amely csak az eredeti
+   ".auth-page"/".auth-card" class-t használja, változatlan marad. */
+.auth-page.auth-brand-vc {
+  background: #FAF0EB;
+}
+.auth-page.auth-brand-vc::before {
+  background: radial-gradient(circle, rgba(232,84,32,0.14) 0%, transparent 70%);
+}
+.auth-page.auth-brand-vc::after {
+  background: radial-gradient(circle, rgba(17,17,17,0.05) 0%, transparent 70%);
+}
+.auth-card.auth-brand-vc-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 28px 70px rgba(17,17,17,0.10), 0 8px 24px rgba(17,17,17,0.06);
+  animation: auth-card-in 0.5s ease both;
+  /* --text2/--text3 alapból a sötét Ardentis témára hangolt, majdnem-fehér, alacsony kontrasztú
+     árnyalatok — fehér kártyán szinte olvashatatlanok lennének. A JSX ezekre a tokenekre inline
+     style-lal hivatkozik (alcímek, checkbox-leírások, MFA súgószövegek), ezért itt, a kártya
+     scope-jában felülírjuk a landing saját szürke palettájával (page.tsx #4B5563/#6B7280) — ez
+     automatikusan kaszkádol minden var(--text2)/var(--text3) hivatkozásra, WCAG AA kontraszttal.
+     Mértékadó kontraszt fehér alapon: #4B5563 ≈ 7.6:1, #6B7280 ≈ 4.8:1. */
+  --text2: #4B5563;
+  --text3: #6B7280;
+}
+@keyframes auth-card-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-card.auth-brand-vc-card { animation: none; }
+}
+.auth-brand-vc-card h2 { font-weight: 800; letter-spacing: -0.02em; color: #111111; }
+.auth-brand-vc-card .label { color: #374151; }
+
+.auth-brand-vc-card .input,
+.auth-brand-vc-card .select,
+.auth-brand-vc-card .textarea {
+  background: #FAFAF9;
+  border-color: #E5E7EB;
+  color: #111111;
+}
+.auth-brand-vc-card .input::placeholder { color: #9CA3AF; }
+.auth-brand-vc-card .input:focus,
+.auth-brand-vc-card .select:focus,
+.auth-brand-vc-card .textarea:focus {
+  border-color: #E85420;
+  box-shadow: 0 0 0 3px rgba(232,84,32,0.15);
+}
+.auth-brand-vc-card .input-error { border-color: #DC2626 !important; }
+.auth-brand-vc-card .field-error { color: #DC2626; }
+.auth-brand-vc-card .input:-webkit-autofill,
+.auth-brand-vc-card .input:-webkit-autofill:hover,
+.auth-brand-vc-card .input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111111;
+  -webkit-box-shadow: 0 0 0 1000px #FAFAF9 inset;
+  caret-color: #111111;
+}
+
+.auth-brand-vc-card .btn-primary {
+  background: #111111;
+  color: #ffffff;
+  box-shadow: none;
+}
+.auth-brand-vc-card .btn-primary:hover:not(:disabled) {
+  background: #E85420;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232,84,32,0.28);
+}
+.auth-brand-vc-card .btn-secondary {
+  background: #ffffff;
+  color: #111111;
+  border: 1.5px solid #E5E7EB;
+}
+.auth-brand-vc-card .btn-secondary:hover:not(:disabled) {
+  border-color: #E85420;
+  color: #E85420;
+}
+.auth-brand-vc-card .divider { color: #9CA3AF; }
+.auth-brand-vc-card .divider::before,
+.auth-brand-vc-card .divider::after { background: #E5E7EB; }
+
+/* Az .alert-* színei sötét felületre lettek hangolva (pl. #fca5a5 szöveg) — fehér
+   kártyán ez WCAG-bukás lenne, ezért a scope-on belül AA-kompatibilis árnyalatra váltjuk. */
+.auth-brand-vc-card .alert-error {
+  background: rgba(220,38,38,0.08);
+  border-color: rgba(220,38,38,0.25);
+  color: #B91C1C;
+}
+.auth-brand-vc-card .alert-success {
+  background: rgba(34,197,94,0.08);
+  border-color: rgba(34,197,94,0.22);
+  color: #15803D;
+}
+.auth-brand-vc-card .alert-warning {
+  background: rgba(217,119,6,0.08);
+  border-color: rgba(217,119,6,0.25);
+  color: #B45309;
+}
+
+@media (max-width: 768px) {
+  .auth-card.auth-brand-vc-card { padding: 1.75rem 1.25rem; }
+}
+
+/* ── MOBILE SIDEBAR TOGGLE (topbar hamburger — csak mobile) ── */
+.mobile-menu-btn {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: var(--text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.mobile-menu-btn:hover { background: var(--surface2); border-color: var(--border2); }
+
+/* ── SIDEBAR DESKTOP TOGGLE (hamburger a sidebar-ban) ── */
+.sidebar-desktop-toggle {
+  display: none; /* mobile-on rejtve */
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.sidebar-desktop-toggle:hover { background: var(--sidebar-hover-bg); color: var(--text); }
+
+/* Szöveg elemek (link/logo) smooth fade — display: none helyett opacity + max-width */
+.sidebar-link-text,
+.sidebar-logo > span:not(.sidebar-logo-box) {
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  max-width: 200px;
+  transition: opacity 0.3s ease, max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar elemek smooth átmenetei (padding, gap) */
+.sidebar-logo { transition: padding 0.45s cubic-bezier(0.4, 0, 0.2, 1), gap 0.45s; }
+.sidebar-link { transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1), gap 0.4s, background 0.15s, color 0.15s; }
+.sidebar-nav,
+.sidebar-footer { transition: padding 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── ICON-ONLY SIDEBAR ── */
+.sidebar.icon-only { width: 66px; }
+
+/* Scrollbar elrejtése icon-only módban — különben jobb oldalt helyet foglal és
+   a nav ikonok balra kerülnek, így nem igazodnak a hamburger gombhoz és logo-hoz */
+.sidebar.icon-only,
+.sidebar.icon-only .sidebar-nav {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE10+ */
+}
+.sidebar.icon-only::-webkit-scrollbar,
+.sidebar.icon-only .sidebar-nav::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari */
+  width: 0;
+  height: 0;
+}
+
+/* Logo: csak az ikon doboz, középre */
+.sidebar.icon-only .sidebar-logo {
+  justify-content: center;
+  padding: 0.875rem 0;
+  gap: 0;
+}
+.sidebar.icon-only .sidebar-logo > span:not(.sidebar-logo-box) {
+  opacity: 0;
+  max-width: 0;
+}
+.sidebar.icon-only .sidebar-logo-img {
+  height: 38px;
+}
+
+/* Hamburger gomb icon-only módban: teljes szélességű tömör hátterű csík
+   a logo és a nav között. Normál flex flow → nem fed át a scrollozott navval. */
+.sidebar.icon-only .sidebar-desktop-toggle {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  transform: none;
+  order: 2;
+  width: 100%;
+  flex-shrink: 0;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--sidebar-border);
+  background: var(--sidebar-bg);
+  padding: 0.55rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar.icon-only .sidebar-desktop-toggle:hover {
+  background: var(--sidebar-hover-bg);
+  color: var(--sidebar-active);
+}
+
+/* Flex order: logo (1) → hamburger (2) → nav (3) → footer (4) */
+.sidebar.icon-only .sidebar-logo { order: 1; }
+.sidebar.icon-only .sidebar-nav { order: 3; padding: 0.5rem 0; }
+.sidebar.icon-only .sidebar-footer { order: 4; }
+
+/* Szekció címkék finom elválasztó vonalakká alakulnak */
+.sidebar.icon-only .sidebar-section-label {
+  display: block;
+  font-size: 0;
+  letter-spacing: 0;
+  padding: 0;
+  margin: 0.6rem 0.5rem;
+  height: 1px;
+  background: var(--sidebar-border);
+  gap: 0;
+}
+.sidebar.icon-only .sidebar-section-label::after { display: none; }
+
+/* Nav linkek: teljes szélesség, középre, kis margin a vizuális paddinghez */
+.sidebar.icon-only .sidebar-link {
+  justify-content: center;
+  padding: 0.6rem 0;
+  margin: 2px 0.45rem;
+  gap: 0;
+  border-radius: 8px;
+}
+.sidebar.icon-only .sidebar-link .sidebar-link-text {
+  opacity: 0;
+  max-width: 0;
+}
+.sidebar.icon-only .sidebar-link .lock-icon { display: none; }
+.sidebar.icon-only .sidebar-link .icon { width: 30px; height: 30px; }
+/* Aktív-sáv igazítása az összecsukott (icon-only) elrendezéshez — a nav paddingje
+   itt 0, a link margója 0.45rem, ezért az alap -0.75rem inset kilógna a sidebarból. */
+.sidebar.icon-only .sidebar-link.active::before { left: -0.45rem; }
+
+/* Footer: ugyanazzal a 0 vízszintes paddinggel, mint a nav */
+.sidebar.icon-only .sidebar-footer {
+  padding: 0.625rem 0;
+}
+.sidebar.icon-only .sidebar-footer > div:not(.sidebar-user):not(:last-child) { display: none; }
+.sidebar.icon-only .sidebar-user {
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.sidebar.icon-only .sidebar-user-info { display: none; }
+.sidebar.icon-only .sidebar-footer > div:last-child {
+  justify-content: center;
+  gap: 4px;
+}
+.sidebar.icon-only .sidebar-footer form { display: none; }
+.sidebar.icon-only .sidebar-footer .btn-full { display: none; }
+
+/* ── DASHBOARD TOPBAR ── */
+.dashboard-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11,10,10,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 1px 0 rgba(45,212,191,0.06);
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 52px;
+}
+.dashboard-topbar-left {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+/* Topbar bal oldali csoport — hamburger + QR gomb */
+.topbar-left-group {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-right: auto;
+}
+/* Topbar jobb oldali csoport — mindig látható */
+.topbar-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* Kis akció gombok a topbarban */
+.topbar-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+.topbar-action-btn:hover {
+  background: rgba(45,212,191,0.1);
+  border-color: rgba(45,212,191,0.25);
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.15);
+}
+
+/* Gyors téma-váltó — a topbar-action-btn alap stílusát örökli, csak a "system"
+   állapot jelzésére kap egy apró pöttyöt a sarokba. */
+.theme-toggle-btn { position: relative; }
+.theme-toggle-auto-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 4px var(--accent-glow-strong);
+}
+
+/* ── RESPONSIVE GRID UTILITIES ── */
+.grid-responsive-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.grid-responsive-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-grid-2-tight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── RESPONSIVE TABLE WRAPPER ── */
+.table-wrap { -webkit-overflow-scrolling: touch; }
+.table-wrap table { min-width: 600px; }
+
+/* ── SPLIT LAYOUTS (main + sidebar/detail panel) ── */
+.split-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+.split-main-side {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+}
+.split-main-side-lg {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .split-2-1,
+  .split-main-side,
+  .split-main-side-lg { grid-template-columns: 1fr; }
+}
+
+/* ── EDGE DRAWER (jobb oldali kihúzható panel) ── */
+.edge-drawer-handles {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1220;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.edge-drawer-handle {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background: var(--surface2, var(--bg2));
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  padding: 0.85rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.15s, color 0.15s;
+}
+.edge-drawer-handle:hover { background: var(--bg2); }
+.edge-drawer-handle.active {
+  background: var(--accent);
+  color: #04211d;
+  border-color: var(--accent);
+}
+.edge-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1200;
+}
+.edge-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 440px;
+  max-width: 92vw;
+  background: var(--surface, var(--bg));
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 1210;
+  display: flex;
+  flex-direction: column;
+}
+.edge-drawer-panel.open { transform: translateX(0); }
+.edge-drawer-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.edge-drawer-panel-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.edge-drawer-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+@media (max-width: 640px) {
+  .edge-drawer-panel { width: 92vw; }
+}
+
+/* ── MUNKÁK: teljes szélességű (inline) lista + becsúszó részlet-fiók ── */
+.ws-inline-wrap { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.ws-inline-wrap .ws-list-panel { width: 100%; height: 100%; border-right: none; }
+.munka-detail-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 680px;
+  max-width: 94vw;
+  background: var(--surface, var(--bg));
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 1210;
+  display: flex;
+  flex-direction: column;
+}
+.munka-detail-drawer.open { transform: translateX(0); }
+.munka-detail-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.munka-detail-drawer-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+@media (max-width: 640px) {
+  .munka-detail-drawer { width: 100vw; max-width: 100vw; }
+}
+
+/* ── HORIZONTAL SCROLL WRAPPER (for wide grids/calendars on mobile) ── */
+.h-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.h-scroll-wrap > * { min-width: max-content; }
+
+/* ── RESPONSIVE ── */
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-responsive-3 { grid-template-columns: repeat(2, 1fr); }
+
+  .page-header { padding: 1rem 1.5rem; }
+  .page-body { padding: 1.25rem 1.5rem; }
+  .dashboard-topbar { padding: 0.5rem 1.5rem; }
+
+}
+
+/* Tablet narrow / Small laptop (≤900px) */
+@media (max-width: 900px) {
+  .grid-responsive-2 { grid-template-columns: 1fr; gap: 1rem; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .form-grid-2,
+  .form-grid-2-tight,
+  .form-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* Desktop (>860px): desktop hamburger toggle látható, icon-only működik */
+@media (min-width: 861px) {
+  .sidebar-desktop-toggle { display: inline-flex; }
+  /* icon-only módban a main-content kitölti a helyet */
+  .sidebar.icon-only + .sidebar-backdrop + .main-content { /* nincs effekt, a flex kezeli */ }
+}
+
+/* Mobile sidebar collapse (≤860px) */
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    box-shadow: 0 10px 60px rgba(0,0,0,0.45);
+    width: 280px;
+    max-width: 86vw;
+  }
+  .sidebar.open { transform: translateX(0); }
+  /* Mobile-on icon-only-t figyelmen kívül hagyjuk — full sidebar nyílik */
+  .sidebar.icon-only { width: 280px; max-width: 86vw; }
+  .sidebar.icon-only .sidebar-logo { justify-content: flex-start; padding: 1.25rem; }
+  .sidebar.icon-only .sidebar-logo span:not(.sidebar-logo-box) { display: inline; }
+  .sidebar.icon-only .sidebar-section-label { display: block; }
+  .sidebar.icon-only .sidebar-link { justify-content: flex-start; padding: 0.55rem 0.75rem; gap: 0.65rem; }
+  .sidebar.icon-only .sidebar-link .sidebar-link-text { display: inline; }
+  .sidebar.icon-only .sidebar-link .lock-icon { display: inline-flex; }
+  .sidebar.icon-only .sidebar-link .icon { width: 18px; height: 18px; }
+  .sidebar.icon-only .sidebar-footer { padding: 0.875rem; }
+  .sidebar.icon-only .sidebar-footer > div:first-child { display: block; }
+  .sidebar.icon-only .sidebar-user { justify-content: flex-start; }
+  .sidebar.icon-only .sidebar-user-info { display: block; }
+  .sidebar.icon-only .sidebar-footer > div:last-child { justify-content: flex-start; }
+  .sidebar.icon-only .sidebar-footer .btn-full { display: inline-flex; }
+  .sidebar.icon-only .sidebar-desktop-toggle { display: none; }
+  .sidebar-backdrop { display: block; }
+  .sidebar-close-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-menu-btn { display: inline-flex; }
+  .dashboard-topbar-left { display: inline-flex; }
+  .dashboard-topbar { padding: 0.5rem 1rem; flex-wrap: wrap; }
+  .main-content { width: 100%; min-width: 0; }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .nav-actions { gap: 0.4rem; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .feature-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-responsive-2,
+  .grid-responsive-3 { grid-template-columns: 1fr; gap: 0.85rem; }
+  .form-grid-2,
+  .form-grid-3 { grid-template-columns: 1fr; gap: 0.85rem; }
+
+  .page-body { padding: 1rem; }
+  .page-header {
+    padding: 0.9rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+  .page-header .btn { width: 100%; }
+  .page-title { font-size: 1.2rem; }
+  .page-subtitle { font-size: 0.8rem; }
+
+  .stat-card { padding: 0.85rem 1rem; }
+  .stat-icon { width: 32px; height: 32px; border-radius: 8px; margin-bottom: 0.625rem; }
+  .stat-number { font-size: 1.55rem; }
+  .stat-label { font-size: 0.72rem; }
+
+  .card { padding: 1rem; }
+
+  .dashboard-hero { padding: 1.25rem 1rem 1.1rem; }
+  .dashboard-hero-eyebrow { font-size: 0.625rem; letter-spacing: 0.09em; }
+
+  .hero { padding: 60px 0 50px; }
+  .auth-card { padding: 1.75rem 1.25rem; border-radius: var(--radius); }
+  .auth-logo { font-size: 1.25rem; margin-bottom: 1.75rem; }
+
+  .modal-overlay { padding: 0.65rem; align-items: flex-end; }
+  .modal {
+    padding: 1.25rem;
+    max-height: 92vh;
+    border-radius: 18px 18px var(--radius) var(--radius);
+  }
+
+  .btn { font-size: 0.875rem; padding: 0.6rem 1rem; }
+  .btn-lg { padding: 0.75rem 1.25rem; font-size: 0.95rem; }
+
+  .input, .select, .textarea { font-size: 16px; } /* iOS no-zoom */
+
+  .trial-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    text-align: left;
+  }
+  .trial-banner .btn { width: 100%; }
+
+  thead th, tbody td { padding: 0.6rem 0.65rem; font-size: 0.82rem; }
+}
+
+/* Small mobile (≤480px) */
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .page-body { padding: 0.85rem; }
+  .page-header { padding: 0.85rem; }
+  .nav { padding: 10px 12px; }
+  .dashboard-topbar { padding: 0.55rem 0.85rem 0; }
+  .modal { padding: 1.1rem; }
+}
+
+/* ── ICON BOX ── */
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--icon-box-bg);
+  border: 1px solid var(--icon-box-border);
+  border-radius: 10px;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.icon-box:hover,
+*:hover > .icon-box {
+  background: rgba(45,212,191,0.16);
+  border-color: rgba(45,212,191,0.32);
+  box-shadow: 0 0 14px rgba(45,212,191,0.28);
+}
+.icon-box-sm { width: 30px; height: 30px; border-radius: 8px; }
+.icon-box-lg { width: 48px; height: 48px; border-radius: 14px; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--icon-box-bg);
+  border: 1px solid var(--icon-box-border);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.empty-state-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.empty-state-desc {
+  font-size: 0.875rem;
+  color: var(--text2);
+  max-width: 360px;
+  line-height: 1.6;
+}
+.empty-state-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+  margin: 0.25rem 0;
+}
+.empty-state-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text2);
+}
+.empty-state-features li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── STAT TREND ── */
+.stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 20px;
+  margin-top: 0.3rem;
+}
+.stat-trend-up   { background: rgba(16,185,129,0.1);  color: #10b981; }
+.stat-trend-down { background: rgba(239,68,68,0.1);   color: #ef4444; }
+.stat-trend-flat { background: rgba(148,163,184,0.1); color: var(--text3); }
+
+/* ── CARD ELEVATED ── */
+.card-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-elevated);
+  position: relative;
+}
+
+/* ── CARD GLASS ── */
+.card-glass {
+  background: rgba(21,19,15,0.6);
+  border: 1px solid rgba(45,212,191,0.12);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+
+/* ── OPERATIONAL STATUS ROW ── */
+.ops-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.ops-row:hover {
+  border-color: var(--border2);
+  background: rgba(45,212,191,0.05);
+  transform: translateX(2px);
+}
+
+/* ── PAGE TOOLBAR ── */
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+@media (max-width: 860px) { .page-toolbar { padding: 0.65rem 1rem; } }
+@media (max-width: 768px) { .page-toolbar { padding: 0.6rem; flex-wrap: wrap; } }
+
+/* ── SURFACE UTILITIES (3-level system) ── */
+.surface-1 { background: var(--s1); }
+.surface-2 { background: var(--s2); }
+.surface-3 { background: var(--s3); }
+.surface-cold { background: var(--surface-cold); }
+.surface-warm { background: var(--surface-warm); }
+
+/* ── AMBIENT GLOW SYSTEM ── */
+.glow-blue {
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.18), 0 4px 24px rgba(45,212,191,0.1);
+  transition: box-shadow 0.2s;
+}
+.glow-blue:hover {
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.28), 0 6px 32px rgba(45,212,191,0.16);
+}
+.glow-interactive {
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.glow-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(45,212,191,0.12);
+}
+
+/* ── TYPOGRAPHY HIERARCHY ── */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.type-section {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.1px;
+}
+.type-table {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.type-meta {
+  font-size: 0.75rem;
+  color: rgba(246,241,234,0.45);
+  font-weight: 400;
+}
+
+/* ───────────────────────────────────────────────
+   Egyedi görgetősáv (scrollbar) design — globális
+   ─────────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;                                  /* Firefox */
+  scrollbar-color: rgba(148,163,184,0.25) transparent;    /* thumb, track */
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.22);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(45,212,191,0.55);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* Sidebar görgetősáv — vékonyabb, finomabb */
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.18);
+  border: 1px solid transparent;
+}
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ══════════════════════════════════════════════════════
+   MUNKÁK OLDAL — Pipeline · Split · Karton · Wizard
+   ══════════════════════════════════════════════════════ */
+
+/* ── Hiányzó státusz badge osztályok ── */
+.badge-szamlazott    { background: rgba(16,185,129,0.12);  color: #6ee7b7; border: 1px solid rgba(16,185,129,0.22); }
+.badge-beerkezett    { background: rgba(99,102,241,0.12); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.22); }
+.badge-diagnosztika  { background: rgba(6,182,212,0.12);  color: #67e8f9; border: 1px solid rgba(6,182,212,0.22); }
+.badge-alkatreszre_var { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.22); }
+.badge-javitas       { background: rgba(139,92,246,0.12); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.22); }
+.badge-teszt         { background: rgba(20,184,166,0.12); color: #5eead4; border: 1px solid rgba(20,184,166,0.22); }
+.badge-atveheto      { background: rgba(34,197,94,0.12);  color: #86efac; border: 1px solid rgba(34,197,94,0.22); }
+
+/* ── Toolbar ── */
+.munkak-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.munkak-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg2);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  color: var(--text3);
+}
+.munkak-search {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  width: 200px;
+}
+.munkak-search::placeholder { color: var(--text3); }
+.munkak-view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+.munkak-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.munkak-view-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.munkak-view-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+
+/* ── Pipeline / Kanban ── */
+.pipeline-board {
+  display: flex;
+  gap: 0;
+  height: 100%;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+.pipeline-col {
+  flex: 0 0 280px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-height: calc(100vh - 180px);
+}
+.pipeline-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 2px solid var(--col-accent, var(--accent));
+  flex-shrink: 0;
+}
+.pipeline-col-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+.pipeline-col-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text3);
+  background: var(--bg2);
+  border-radius: 20px;
+  padding: 1px 8px;
+}
+.pipeline-col-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pipeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 2rem 1rem;
+  color: var(--text3);
+  font-size: 0.8125rem;
+}
+
+/* ── Munka kártya (pipeline) ── */
+.munka-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.munka-card:hover { border-color: var(--border2); background: var(--s3); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,212,191,0.1); }
+.munka-card.selected { border-color: rgba(45,212,191,0.35); box-shadow: 0 0 0 2px rgba(45,212,191,0.15); }
+
+/* ── Státusz dropdown ── */
+.munka-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s;
+}
+.munka-status-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+.munka-status-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 200;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  min-width: 180px;
+  padding: 4px;
+  animation: fadeIn 0.12s ease;
+}
+.munka-status-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 0.1s;
+}
+.munka-status-option:hover { background: rgba(255,255,255,0.07); }
+.munka-status-option.active { background: rgba(45,212,191,0.12); color: var(--accent); font-weight: 600; }
+
+/* ── Split + Karton közös workspace ── */
+.split-workspace {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+.split-list {
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.karton-list {
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  gap: 2px;
+}
+.split-detail {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.split-list-item {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.split-list-item:hover { background: rgba(255,255,255,0.04); }
+.split-list-item.active { background: rgba(45,212,191,0.1); border-left: 3px solid var(--accent); }
+.karton-list-item {
+  padding: 0.5rem 0.65rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.karton-list-item:hover { background: rgba(255,255,255,0.05); }
+.karton-list-item.active { background: rgba(45,212,191,0.14); }
+.split-info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+.split-info-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+}
+/* ── Karton részlet ── */
+.karton-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+.karton-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.karton-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+.karton-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+.karton-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+  margin-bottom: 0.75rem;
+}
+.karton-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+.karton-field-label { font-size: 0.7rem; color: var(--text3); font-weight: 600; margin-bottom: 2px; }
+.karton-field-value { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+.karton-field-value.mono { font-family: var(--font-display); letter-spacing: 0.5px; font-weight: 700; }
+/* ══════════════════════════════════════════════════════
+   MUNKÁK WORKSPACE — Premium master-detail layout
+   (Linear / HubSpot / Attio stílusú operatív workspace)
+   ══════════════════════════════════════════════════════ */
+
+.ws-workspace {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+.ws-detail-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+.ws-list-panel {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--s2);
+  height: 100%;
+  overflow: hidden;
+}
+.ws-list-header {
+  padding: 0.875rem 0.875rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ws-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  color: var(--text3);
+  margin-bottom: 0.5rem;
+  transition: border-color 0.15s;
+}
+.ws-search-wrap:focus-within { border-color: var(--accent); }
+.ws-search {
+  background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font-body);
+  font-size: 0.8125rem; flex: 1;
+}
+.ws-search::placeholder { color: var(--text3); }
+.ws-filter-strip { display: flex; flex-wrap: wrap; gap: 3px; }
+.ws-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.7rem; font-weight: 500; font-family: var(--font-body);
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer; transition: all 0.12s; white-space: nowrap;
+}
+.ws-filter-chip:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.ws-filter-chip.active {
+  background: rgba(45,212,191,0.14);
+  border-color: rgba(45,212,191,0.35);
+  color: #5EEAD4;
+}
+.ws-list-body { flex: 1; overflow-y: auto; }
+.ws-list-footer {
+  padding: 0.5rem 0.875rem; border-top: 1px solid var(--border);
+  font-size: 0.72rem; color: var(--text3); flex-shrink: 0;
+}
+.ws-list-item {
+  position: relative;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.ws-list-item:hover { background: rgba(255,255,255,0.03); }
+.ws-list-item.active { background: rgba(45,212,191,0.08); border-left: 3px solid var(--accent); padding-left: 0.875rem; }
+.ws-list-item-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 0 2px 2px 0; }
+.ws-plate { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.5px; color: var(--text); }
+.ws-detail-panel { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.ws-detail-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 1.5rem 1rem; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.ws-detail-identity { flex: 1; min-width: 0; }
+.ws-detail-plate { font-family: var(--font-display); font-weight: 700; font-size: 2rem; letter-spacing: 2px; color: var(--text); line-height: 1.15; }
+.ws-detail-car-info { font-size: 0.875rem; color: var(--text2); margin-top: 3px; font-weight: 500; }
+.ws-detail-customer { font-size: 0.9375rem; color: var(--text); margin-top: 6px; font-weight: 500; }
+.ws-detail-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.ws-status-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0.35rem 0.75rem; border-radius: 8px;
+  font-size: 0.8125rem; font-weight: 600; font-family: var(--font-body);
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border2);
+  color: var(--text); cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.ws-status-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+.ws-tab-nav {
+  display: flex; gap: 0; padding: 0 1.5rem;
+  background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.ws-tab-btn {
+  display: inline-flex; align-items: center; padding: 0.75rem 0.875rem;
+  font-size: 0.875rem; font-weight: 500; font-family: var(--font-body);
+  color: var(--text2); background: none; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all 0.15s; white-space: nowrap;
+}
+.ws-tab-btn:hover { color: var(--text); }
+.ws-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.ws-tab-body {
+  flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.ws-metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+.ws-metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.875rem 1rem; }
+.ws-metric-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-bottom: 6px; }
+.ws-metric-value { font-size: 1.0625rem; font-weight: 600; color: var(--text); }
+.ws-metric-value.accent { color: var(--accent); }
+.ws-metric-sub { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
+.ws-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
+.ws-card-title {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.8125rem; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.875rem;
+}
+.ws-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.ws-field { display: flex; flex-direction: column; gap: 2px; }
+.ws-field-label { font-size: 0.7rem; color: var(--text3); font-weight: 600; }
+.ws-field-value { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+.ws-field-value.ok { color: #10b981; }
+.ws-field-value.danger { color: #ef4444; }
+.ws-timeline { display: flex; flex-direction: column; }
+.ws-timeline-item { display: flex; align-items: flex-start; gap: 10px; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.ws-timeline-item:last-child { border-bottom: none; }
+.ws-timeline-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.ws-timeline-dot.info    { background: var(--accent); }
+.ws-timeline-dot.success { background: #10b981; }
+.ws-timeline-dot.warning { background: #f59e0b; }
+.ws-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+.ws-media-thumb { display: block; text-decoration: none; color: inherit; transition: transform 0.15s; }
+.ws-media-thumb:hover { transform: translateY(-2px); }
+@media (max-width: 860px) {
+  .ws-workspace { flex-direction: column; }
+  .ws-list-panel { width: 100%; height: 260px; border-right: none; border-bottom: 1px solid var(--border); }
+  .ws-detail-header { flex-direction: column; gap: 0.75rem; }
+  .ws-detail-actions { justify-content: flex-start; }
+  .ws-metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .ws-field-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ws-list-panel { height: 220px; }
+  .ws-tab-body { padding: 1rem; }
+  .ws-detail-header { padding: 1rem; }
+}
+
+/* ── Munkalap szerkesztő 2 oszlopos layout ── */
+.munkalap-editor {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+.munkalap-settings { display: flex; flex-direction: column; }
+.munkalap-preview-col {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  background: rgba(0,0,0,0.08);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+@media (max-width: 1024px) {
+  .munkalap-editor { grid-template-columns: 1fr; }
+  .munkalap-preview-col { position: static; }
+}
+
+/* Jobb oldali navigáció a karton nézetben */
+.karton-nav {
+  width: 200px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.karton-nav-header {
+  padding: 0.75rem 0.875rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* ── Wizard overlay ── */
+.wizard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+.wizard-modal {
+  background: rgba(21,19,15,0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(45,212,191,0.15);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(45,212,191,0.12);
+  overflow: hidden;
+}
+.wizard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 0;
+  flex-shrink: 0;
+}
+.wizard-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+.wizard-step-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.wizard-step-dot:disabled { cursor: default; }
+.wizard-step-dot:not(:disabled):hover { background: rgba(255,255,255,0.05); }
+.wizard-step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg2);
+  border: 1.5px solid var(--border2);
+  color: var(--text3);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.wizard-step-dot.active .wizard-step-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(45,212,191,0.4);
+}
+.wizard-step-dot.done .wizard-step-num {
+  background: rgba(16,185,129,0.2);
+  border-color: rgba(16,185,129,0.4);
+  color: #10b981;
+}
+.wizard-step-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text3);
+  transition: color 0.15s;
+}
+.wizard-step-dot.active .wizard-step-label { color: var(--text); font-weight: 600; }
+.wizard-step-dot.done .wizard-step-label { color: var(--text2); }
+.wizard-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+.wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.wizard-fields { display: flex; flex-direction: column; gap: 0.875rem; }
+.wizard-field-group { display: flex; gap: 0.875rem; }
+@media (max-width: 560px) { .wizard-field-group { flex-direction: column; } }
+.wizard-lookup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(45,212,191,0.06);
+  border: 1px solid rgba(45,212,191,0.2);
+  font-size: 0.8125rem;
+  color: var(--text2);
+}
+.wizard-lookup-banner.found { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.25); color: var(--text); }
+
+/* ── Responsive: Pipeline tablet/mobil ── */
+@media (max-width: 860px) {
+  .pipeline-board { padding: 0.75rem; }
+  .pipeline-col { flex: 0 0 240px; min-width: 220px; }
+  .karton-sections { grid-template-columns: 1fr; }
+  .split-list, .karton-list { width: 220px; }
+}
+@media (max-width: 640px) {
+  .split-workspace { flex-direction: column; }
+  .split-list, .karton-list { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 200px; }
+  .karton-sections { grid-template-columns: 1fr; }
+  .munkak-search { width: 140px; }
+  .munkak-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+  .wizard-modal { max-width: 100%; border-radius: var(--radius); margin: 0; }
+  .wizard-overlay { align-items: flex-end; padding: 0; }
+}
+
+/* ══════════════════════════════════════════════════════
+   PHASE 2 — POLISH & MOTION SYSTEM
+   Lépcsős belépő-animáció, finomabb hoverek, levegősebb
+   hierarchia. Cél: kevésbé zsúfolt, modern, 10/10 érzet.
+   ══════════════════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Lépcsős belépés: a page-body közvetlen gyerekei sorban úsznak be.
+   Spring-szerű easing → prémium, nem mechanikus. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-body > * {
+    animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .page-body > *:nth-child(1) { animation-delay: 0.02s; }
+  .page-body > *:nth-child(2) { animation-delay: 0.07s; }
+  .page-body > *:nth-child(3) { animation-delay: 0.12s; }
+  .page-body > *:nth-child(4) { animation-delay: 0.17s; }
+  .page-body > *:nth-child(5) { animation-delay: 0.22s; }
+  .page-body > *:nth-child(6) { animation-delay: 0.27s; }
+  .page-body > *:nth-child(7) { animation-delay: 0.32s; }
+  .page-body > *:nth-child(n+8) { animation-delay: 0.36s; }
+
+  /* Stat kártyák saját, finomabb pop-in lépcsője */
+  .stats-grid .stat-card { animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .stats-grid .stat-card:nth-child(1) { animation-delay: 0.06s; }
+  .stats-grid .stat-card:nth-child(2) { animation-delay: 0.12s; }
+  .stats-grid .stat-card:nth-child(3) { animation-delay: 0.18s; }
+  .stats-grid .stat-card:nth-child(4) { animation-delay: 0.24s; }
+
+  .dashboard-hero { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+/* Finomabb, rugalmasabb hover az interaktív kártyákon */
+.stat-card,
+.feature-card,
+.card-hover {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
+}
+
+/* Egységes, akadálymentes fókusz-gyűrű (billentyűs navigáció) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── SKIP LINK (a11y — billentyűzetes navigáció a sidebaron át a tartalomhoz) ── */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 9999;
+  background: var(--accent);
+  color: #04211d;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) { outline: none; }
+
+/* Számok: fix szélességű (tabular) → stabil, nem ugráló elrendezés */
+.stat-number,
+.ws-detail-plate,
+.activity-plate,
+.pricing-price { font-variant-numeric: tabular-nums; }
+
+/* Primary gomb: finom fény-csillanás hoverkor */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+
+/* Ikon-dobozok: lágy ringás hoverkor a szülő kártyán */
+.card-hover:hover .icon-box,
+.stat-card:hover .stat-icon { transform: translateY(-1px); }
+.icon-box, .stat-icon { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, box-shadow 0.2s; }
+
+/* Empty state ikon: lassú lélegző animáció — barátságosabb üres felület */
+@media (prefers-reduced-motion: no-preference) {
+  .empty-state-icon { animation: emptyBreath 4s ease-in-out infinite; }
+}
+@keyframes emptyBreath {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%      { transform: translateY(-3px); box-shadow: 0 8px 24px var(--accent-glow); }
+}
+
+/* Reduced motion: minden mozgás kikapcsol */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── LIGHT MODE (Dashboard-Light-v2) ── */
+:root { --donut-track: rgba(255,255,255,0.07); }
+
+/* Dark mode only — a light téma és a témaváltó eltávolítva (Ardentis redesign). */

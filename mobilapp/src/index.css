@@ -1,0 +1,114 @@
+/* ============================================================
+   VideoCheck Mobile – Design System
+   A dashboard /globals.css mintáját követi: Dark Navy + Blue.
+   ============================================================ */
+
+:root {
+  /* Core palette – Teal/Cyan "Ardentis" (a dashboard design-rendszeréhez igazítva) */
+  --accent: #2DD4BF;
+  --accent2: #5EEAD4;
+  --accent-deep: #0D9488;
+  --cyan: #22D3EE;
+  --accent-glow: rgba(45,212,191,0.14);
+  --accent-glow-strong: rgba(45,212,191,0.28);
+
+  --success: #34D399;
+  --success-bg: rgba(52,211,153,0.12);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251,191,36,0.12);
+  --error: #FB7185;
+  --error-bg: rgba(251,113,133,0.12);
+
+  --bg: #0A0F11;
+  --bg2: #101A1C;
+  --surface: #101A1C;
+  --surface2: #16282B;
+  --card: #101A1C;
+  --card2: #16282B;
+
+  --border: rgba(45,212,191,0.10);
+  --border2: rgba(45,212,191,0.22);
+
+  --text: #ECF7F5;
+  --text2: rgba(236,247,245,0.6);
+  --text3: rgba(236,247,245,0.32);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-xl: 20px;
+
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 60px rgba(0,0,0,0.6);
+  --shadow-blue: 0 4px 24px rgba(45,212,191,0.15);
+
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input::placeholder, textarea::placeholder { color: var(--text3); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Billentyűzet-navigáció: látható fókusz-gyűrű minden interaktív elemen.
+   :focus-visible → csak billentyűzet/programozott fókusznál jelenik meg,
+   érintésnél (WebView touch) nem zavarja a vizuális felületet. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

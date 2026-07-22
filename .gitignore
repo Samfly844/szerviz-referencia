@@ -1,0 +1,82 @@
+# Függőségek
+node_modules/
+bower_components/
+
+# Környezeti változók (SZENZITÍV ADATOK)
+.env
+*.env.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Next.js build output
+.next/
+out/
+
+# Build könyvtárak
+dist/
+build/
+
+# Adatbázis fájlok
+*.db
+*.sqlite
+*.sqlite3
+
+# Bináris eszközök
+stripe.exe
+*.exe
+
+# Feltöltött fájlok (ne kerüljenek repóba)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Capacitor / Android build (csak forrás kerül repóba, build artifaktok nem)
+mobilapp/android/.gradle/
+mobilapp/android/build/
+mobilapp/android/app/build/
+mobilapp/android/local.properties
+mobilapp/android/.idea/
+mobilapp/android/*.iml
+mobilapp/build/
+mobilapp/.env.local
+mobilapp/*.keystore
+mobilapp/*.jks
+mobilapp/android/keystore.properties
+
+# Claude Code beállítások
+.claude/settings.local.json
+
+# Teszt kimenet
+test-results/
+playwright-report/
+
+# Operációs rendszer specifikus
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+*.log
+
+# TypeScript build cache
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+# Superpowers brainstorm mockups
+.superpowers/
+
+# Standalone SQL migration scripts (payment system manual scripts, not Prisma)
+/migrations/
+
+# Audit reports (working docs, not production code)
+/SZERVIZ_V2_SAAS_AUDIT_*.md
+
+# Superpowers AI plan artifacts (implemented, no need to version)
+docs/superpowers/
+
+# Windows filesystem artifacts
+nul

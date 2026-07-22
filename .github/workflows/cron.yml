@@ -1,0 +1,56 @@
+name: Scheduled cron jobs
+
+# Ingyenes, robusztus cron a Fly scheduled-gépek helyett.
+# A /api/cron/* végpontokat hívja a CRON_SECRET-tel (Bearer auth).
+#
+# BEÁLLÍTÁS (egyszeri): GitHub repo → Settings → Secrets and variables →
+#   Actions → New repository secret:  CRON_SECRET = <ugyanaz, mint a Fly app-secret>
+#
+# Az időpontok UTC-ben (Magyarország = UTC+1/+2). 05:00 UTC ≈ 06–07:00 helyi idő.
+
+on:
+  schedule:
+    - cron: '0 5 * * *'    # napi 05:00 UTC — reminders, limit-warnings, upsell, cleanup
+    - cron: '0 6 * * 1'    # hétfő 06:00 UTC — heti KPI riport
+  workflow_dispatch:        # kézi indítás teszthez (mindkét csoport lefut)
+
+env:
+  BASE_URL: https://szerviz-videocheck.fly.dev
+
+jobs:
+  daily:
+    # Napi ütemezésnél VAGY kézi indításnál fut
+    if: github.event.schedule == '0 5 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reminders (időpont + műszaki + alkatrész)
+        run: |
+          curl -fsS -X POST --retry 3 --retry-delay 10 --max-time 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "$BASE_URL/api/cron/reminders"
+      - name: Limit warnings (80% használat email)
+        run: |
+          curl -fsS -X POST --retry 3 --retry-delay 10 --max-time 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "$BASE_URL/api/cron/limit-warnings"
+      - name: Upsell emails
+        run: |
+          curl -fsS -X POST --retry 3 --retry-delay 10 --max-time 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "$BASE_URL/api/cron/upsell-emails"
+      - name: Cleanup (30 napos törlés + share-link lejárat)
+        run: |
+          curl -fsS -X POST --retry 3 --retry-delay 10 --max-time 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "$BASE_URL/api/cron/cleanup"
+
+  weekly-kpi:
+    # Heti ütemezésnél VAGY kézi indításnál fut
+    if: github.event.schedule == '0 6 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: KPI riport (heti)
+        run: |
+          curl -fsS -X GET --retry 3 --retry-delay 10 --max-time 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "$BASE_URL/api/cron/kpi-report"
