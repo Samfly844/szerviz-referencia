@@ -48,7 +48,10 @@ model User {
   mfaOtpLastSentAt          DateTime?
   // Tartalék (recovery) kódok — egyszer használatos, HMAC-elve; konzumálás atomi
   // array_remove-val (H1 — TOCTOU/double-spend ellen).
-  mfaBackupCodes            String[]
+  // @default([]) NÉLKÜL a Prisma Client NULL-t próbál beszúrni minden olyan
+  // user.create()-nél, ami nem adja meg explicit a mezőt — a NOT NULL oszlopon
+  // ez P2011-gyel elhasal (pl. a regisztráció). Lásd 20260729220000 migráció.
+  mfaBackupCodes            String[]             @default([])
   mfaBackupCodesGeneratedAt DateTime?
   // Regisztrációkor jelölt szándék ("szeretnék MFA-t") — az első sikeres bejelentkezéskor
   // egyszer felhasználva (setup-ra irányítás), utána false-ra állítva.

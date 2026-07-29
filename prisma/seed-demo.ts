@@ -57,7 +57,6 @@ async function main() {
       phone: '+36 30 123 4567',
       role: 'OWNER',
       emailVerifiedAt: new Date(),
-      mfaBackupCodes: [],
       // Publikus foglaló felület bekapcsolva → /foglalas/<token>
       bookingToken: DEMO_BOOKING_TOKEN,
     },
