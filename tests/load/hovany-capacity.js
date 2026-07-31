@@ -13,7 +13,7 @@
 // mérés a valós olvasási-útvonal (SSR dashboard) kapacitáshatárát méri.
 //
 // Futtatás KIZÁRÓLAG staging ellen:
-//   k6 run -e BASE=https://szerviz-videocheck-staging.fly.dev tests/load/hovany-capacity.js
+//   k6 run -e BASE=https://szerviz-videocheck-staging. tests/load/hovany-capacity.js
 //
 // A staging 2-tenant seedje (prisma/seed-loadtest.ts) fixture-fiókjait használja.
 
