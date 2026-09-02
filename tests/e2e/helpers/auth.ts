@@ -30,8 +30,8 @@ export async function loginViaApi(request: APIRequestContext, creds: LoginCreden
       const retryAfterHeader = res.headers()['retry-after']
       const retryAfterSec = retryAfterHeader ? parseInt(retryAfterHeader, 10) : NaN
       // Max 10s/próbálkozás — a hívók (beforeAll) explicit hosszabb hook-timeout-tal
-      // számolnak (lásd mobile-responsive.spec.ts), de nem akarunk feleslegesen a
-      // teljes Retry-After-t (akár ~60mp) kivárni, ha úgyis lesz még próbálkozás.
+      // számolnak, de nem akarunk feleslegesen a teljes Retry-After-t (akár ~60mp)
+      // kivárni, ha úgyis lesz még próbálkozás.
       const waitMs = Math.min(Number.isFinite(retryAfterSec) ? retryAfterSec * 1000 : 4_000, 10_000)
       await new Promise(resolve => setTimeout(resolve, waitMs))
       continue

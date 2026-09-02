@@ -186,9 +186,11 @@ function LoginPanel({ prefillEmail, onSwitchToRegister }: { prefillEmail: string
 
   return (
     <>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.25rem' }}>
+      {/* h1 — ez az oldal fő fejléce (a /login-on nincs más heading). A méret
+          inline van állítva, így a h2-ről váltás nem változtat a megjelenésen. */}
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.25rem' }}>
         Bejelentkezés
-      </h2>
+      </h1>
       <p style={{ color: 'var(--text2)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
         {mfaStep ? 'Második lépés: add meg a hitelesítő kódot' : 'Lépjen be fiókjába a folytatáshoz'}
       </p>
@@ -407,9 +409,9 @@ function RegisterPanel({ onSwitchToLogin }: { onSwitchToLogin: (email?: string) 
         <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center', color: AUTH_SUCCESS_TEXT }}>
           <Icon name="check-circle" size={56} strokeWidth={1.5} />
         </div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', marginBottom: '0.5rem' }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', marginBottom: '0.5rem' }}>
           Sikeres regisztráció!
-        </h2>
+        </h1>
         <p style={{ color: 'var(--text2)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
           Megerősítő emailt küldtünk{registeredEmail ? ' a(z) ' : ' '}
           {registeredEmail && <strong>{registeredEmail}</strong>} címre.
@@ -437,9 +439,9 @@ function RegisterPanel({ onSwitchToLogin }: { onSwitchToLogin: (email?: string) 
 
   return (
     <>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.25rem' }}>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.25rem' }}>
         Ingyenes regisztráció
-      </h2>
+      </h1>
       <p style={{ color: 'var(--text2)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
         30 napos próbaidőszak – bankkártya nélkül
       </p>

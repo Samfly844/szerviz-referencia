@@ -11,7 +11,8 @@
     "test:security": "vitest run tests/security",
     "test:e2e": "playwright test --pass-with-no-tests",
     "prisma:generate": "prisma generate",
-    "db:seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+    "db:seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts",
+    "db:seed:demo": "npx tsx prisma/seed-demo.ts"
   },
   "prisma": {
     "seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
